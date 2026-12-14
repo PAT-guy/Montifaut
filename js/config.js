@@ -81,7 +81,6 @@ window.GITE_CONFIG = {
   ],
 
   photos: [
-    { src: "images/terrasse.webp", alt: "Terrasse couverte sous charpente en bois, longue table pour vingt personnes et brasero, devant les murs en pierre des communs" },
     { src: "images/sejour.webp", alt: "Séjour lumineux avec grande table en bois, suspensions en osier, poêle à bois et canapé au fond, baie vitrée sur le jardin" },
     { src: "images/salon.webp", alt: "Salon avec deux canapés verts, fauteuil rouge, tapis oriental et grande armoire ancienne, la salle à manger en arrière-plan" },
     { src: "images/cuisine.webp", alt: "Cuisine avec table de ferme en bois, vaisselle rangée dans une ancienne cheminée en brique et porte-fenêtre sur le jardin" },
@@ -90,7 +89,7 @@ window.GITE_CONFIG = {
     { src: "images/chambre1.webp", alt: "Chambre avec un lit double, plaid vert foncé, fauteuil en bois et fenêtre ouverte sur le jardin" },
     { src: "images/chambre2.webp", alt: "Chambre avec un lit double, plaid jaune moutarde, fauteuil jaune et fenêtre sur les arbres" },
     { src: "images/chambre3.webp", alt: "Chambre avec un lit double blanc, coussins bruns, trois cadres au mur et fauteuil près de la fenêtre" },
-    { src: "images/chambre4lits-b.webp", alt: "Autre vue de la chambre à quatre lits simples, avec deux fenêtres et un miroir" }
+    { src: "images/chambre4lits-b.webp", alt: "Autre vue de la chambre à quatre lits simples, avec deux fenêtres et un miroir" },
   ],
 
   /*

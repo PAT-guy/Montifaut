@@ -214,14 +214,15 @@ nav a, .brand { white-space: nowrap; }
 .gallery img { aspect-ratio: 4 / 3; }
 #lightbox img { object-fit: contain; }
 .lb-cap { color: #fff; text-align: center; margin: .6rem 0 0; font: .95rem system-ui, sans-serif; }
-.legend .dot.special { background: var(--day); border: 2px solid #c99a3c; }
-.day.special { box-shadow: inset 0 0 0 2px #c99a3c; }
+.legend .dot.special { background: var(--day); border: 2px solid #a67c1f; }
+.day.special { box-shadow: inset 0 0 0 2px #a67c1f; }
 .day.special.start, .day.special.end { box-shadow: none; }
 nav a.active { border-bottom: 2px solid var(--accent); }
 .btn.block { display: block; width: 100%; text-align: center; font-size: 1.05rem; padding: .95rem 1.4rem; }
 .mobile-cta { display: none; }
 @media (max-width: 700px) {
-  .mobile-cta { display: flex; gap: .6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .6rem 12px calc(.6rem + env(safe-area-inset-bottom)); background: var(--nav-bg, #fff); border-top: 1px solid var(--line); }
+  .mobile-cta { display: flex; gap: .6rem; position: fixed; transform: translateY(110%); transition: transform .25s; left: 0; right: 0; bottom: 0; z-index: 20; padding: .6rem 12px calc(.6rem + env(safe-area-inset-bottom)); background: var(--nav-bg, #fff); border-top: 1px solid var(--line); }
+  .mobile-cta.show { transform: none; }
   .mobile-cta .btn { flex: 1; text-align: center; padding: .7rem .4rem; }
   .mobile-cta .btn.ghost { background: var(--card); }
   body { padding-bottom: 4.2rem; }
@@ -279,7 +280,7 @@ footer a { color: inherit; }
 .footer-brand em { display: block; margin-top: .25rem; font: italic 1.05rem "Cormorant Garamond", Georgia, serif; color: #e6dfcd; }
 
 /* Paragraphes justifiés, avec césure automatique pour éviter les grands blancs */
-main p, main dd, .faq-list details p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main p, main dd, .faq-list details p { text-align: left; hyphens: manual; }
 main .hint, main .status, main .notice, main .lbl, .summary p, .resa-form p, .resa-recap p, .legend { text-align: left; hyphens: manual; }
 
 .faq-list { max-width: 960px; }

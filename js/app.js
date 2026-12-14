@@ -25,7 +25,8 @@
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       (data.blocked || []).forEach((b) => nightsBetween(b.start, b.end).forEach((n) => blocked.add(n)));
-      if (data.updated) {
+      // La date n'est affichée que si la synchronisation est récente ; sinon un horodatage ancien jette le doute sur tout le calendrier.
+      if (data.updated && Date.now() - new Date(data.updated).getTime() <= 3 * 864e5) {
         notice.textContent = "Calendrier mis à jour le " + new Date(data.updated).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) + ".";
         notice.hidden = false;
       }
@@ -34,6 +35,14 @@
       notice.hidden = false;
     }
   }
+
+  (function ctaOnScroll() {
+    const bar = $("#mobile-cta"), hero = $("#hero");
+    if (!bar || !hero) return;
+    const upd = () => bar.classList.toggle("show", hero.getBoundingClientRect().bottom < 0);
+    window.addEventListener("scroll", upd, { passive: true });
+    upd();
+  })();
 
   const rangeFree = (a, b) => nightsBetween(a, b).every((n) => !blocked.has(n));
 
@@ -51,7 +60,18 @@
       .forEach((t) => $("#hero-facts").append(el("li", {}, t)));
 
     C.description.forEach((p) => $("#description").append(el("p", {}, p)));
-    C.amenities.forEach((a) => $("#amenities").append(el("li", {}, a)));
+    const amList = $("#amenities");
+    C.amenities.forEach((a, i) => amList.append(el("li", i >= 10 ? { class: "more", hidden: "" } : {}, a)));
+    if (C.amenities.length > 10) {
+      const btn = el("button", { type: "button", class: "btn ghost am-toggle", "aria-expanded": "false" }, `Voir tous les équipements (${C.amenities.length})`);
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        amList.querySelectorAll(".more").forEach((li) => { li.hidden = !open; });
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Réduire la liste" : `Voir tous les équipements (${C.amenities.length})`;
+      });
+      amList.after(btn);
+    }
     C.rooms.forEach((r) => $("#rooms").append(el("div", { class: "card" }, el("h4", {}, r.title), el("p", {}, r.text))));
 
     const info = (item) => el("div", { class: "card" },
@@ -81,7 +101,7 @@
     const mail = $("#c-mail"); mail.href = "mailto:" + K.email;
     mail.append(el("small", {}, "Courriel"), K.email);
     const wa = $("#c-wa");
-    if (K.whatsapp) { wa.href = "https://wa.me/" + K.whatsapp; wa.append(el("small", {}, "WhatsApp"), K.phone); } else wa.hidden = true;
+    if (K.whatsapp) { wa.href = "https://wa.me/" + K.whatsapp; wa.append(el("small", {}, "WhatsApp"), "Écrire un message"); } else wa.hidden = true;
     $("#footer-text").textContent = `© ${new Date().getFullYear()} ${C.name}${K.company ? ", exploité par " + K.company : ""}. Arrivée ${s.checkIn}, départ ${s.checkOut}.`;
 
     // Galerie et visionneuse
@@ -116,6 +136,16 @@
       if (f.group && f.group !== lastGroup) { $("#faq-list").append(el("h3", { class: "faq-group" }, f.group)); lastGroup = f.group; }
       $("#faq-list").append(el("details", {}, el("summary", {}, f.q), el("p", {}, f.a)));
     });
+    (function foldFaq() {
+      const list = $("#faq-list"), heads = list.querySelectorAll(".faq-group");
+      if (heads.length < 2) return;
+      const rest = []; let n = heads[1];
+      while (n) { rest.push(n); n = n.nextElementSibling; }
+      rest.forEach((x) => { x.hidden = true; });
+      const btn = el("button", { type: "button", class: "btn ghost faq-more", "aria-expanded": "false" }, "Voir toutes les questions");
+      btn.addEventListener("click", () => { rest.forEach((x) => { x.hidden = false; }); btn.remove(); });
+      list.after(btn);
+    })();
 
     // Éléments propres au thème Domaine (masqués par les autres thèmes)
     $("#u-addr").textContent = L.address;
@@ -135,7 +165,7 @@
     const facts = [`${s.capacity} personnes`, `${s.bedrooms} chambres, ${s.beds} lits`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain, ${s.toilets} WC`, `${s.surface} m²`, `Arrivée ${s.checkIn}`, `Départ ${s.checkOut}`];
     $("#keyfacts").append(el("ul", {}, facts.map((t) => el("li", {}, t))),
       el("div", { class: "btns" }, el("a", { class: "btn", href: "#reservation" }, "Voir les disponibilités"), el("a", { class: "btn ghost", href: "#contact" }, "Nous contacter")));
-    [C.photos[1], C.photos[2]].filter(Boolean).forEach((ph) => $("#gite-banner").append(el("img", { src: ph.src, alt: ph.alt, loading: "lazy" })));
+    [C.photos[0], C.photos[1]].filter(Boolean).forEach((ph) => $("#gite-banner").append(el("img", { src: ph.src, alt: ph.alt, loading: "lazy" })));
     $("#m-tel").href = "tel:" + K.phone.replace(/\s/g, "");
 
     renderRates();
