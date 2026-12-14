@@ -12,7 +12,7 @@ window.GITE_CONFIG = {
   shortName: "Les Communs de Montifaut",   // affiché dans l'en-tête
   titleLight: "Gîte des Communs de",      // titre d'accueil du thème Domaine : partie légère
   titleStrong: "Montifaut",               // et partie en gras
-  tagline: "Les anciens communs du château de Montifaut, relais de chasse en Sologne, pour 10 personnes",
+  tagline: "Gîte de groupe pour 10 personnes en Sologne, dans les anciens communs du château de Montifaut à Selles-Saint-Denis",
   // Quatre atouts affichés sous la photo d'accueil (thème Domaine). Icônes : tree, house, compass, key
   highlights: [
     { icon: "tree", light: "Un cadre", strong: "préservé", text: "Les anciens communs d'un château, au calme, avec un jardin ouvert sur les bois." },

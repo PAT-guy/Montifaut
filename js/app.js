@@ -39,7 +39,6 @@
 
   /* ---------- Contenu statique ---------- */
   function renderStatic() {
-    document.title = C.name + " | Location de vacances";
     window.GiteBrand.fill($("#brand"));
     const h1 = $("#hero-title");
     if (C.titleLight && C.titleStrong) h1.append(C.titleLight + " ", el("span", { class: "hl" }, C.titleStrong));
