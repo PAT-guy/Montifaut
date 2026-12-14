@@ -45,3 +45,16 @@ Puis ouvrir http://localhost:8000.
 ## Publier sur GitHub Pages
 
 Settings > Pages > Source : branche principale, dossier `/ (root)`.
+
+## Conformité légale et accessibilité (décembre 2026)
+
+Pages : `mentions-legales.html`, `confidentialite.html`, `cookies.html`, `conditions-generales.html` (pied de page de toutes les pages).
+Aucun cookie, aucune mesure d'audience, polices hébergées sur le site (`fonts/`, `css/fonts.css`), carte OpenStreetMap chargée au clic : pas de bandeau de consentement nécessaire.
+Si vous ajoutez Formspree, une mesure d'audience ou une vidéo intégrée, mettez à jour `confidentialite.html` et `cookies.html` avant la mise en ligne.
+
+Après chaque modification de `js/config.js`, relancez `node scripts/generer-infos-agents.js` (met à jour `llms.txt`, `sitemap.xml` et les données structurées de `index.html`).
+
+Informations à compléter (obligatoires, absentes du site faute de données) :
+- mentions légales : capital social, adresse du siège, ville du RCS, numéro de TVA intracommunautaire s'il existe, téléphone de l'hébergeur ;
+- conditions générales : nom, adresse et site du médiateur de la consommation (article L. 616-1 du Code de la consommation) ;
+- numéro d'enregistrement du meublé de tourisme, à afficher sur le site et les annonces.

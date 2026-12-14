@@ -10,22 +10,21 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2f3b2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Josefin+Sans:wght@300;400;600&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@500;600&family=Lora:wght@400;600&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="css/themes.css?v=63">
-  <script src="js/config.js?v=63"></script>
-  <script src="js/brand.js?v=63"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=64">
+  <link rel="stylesheet" href="css/themes.css?v=64">
+  <script src="js/config.js?v=64"></script>
+  <script src="js/brand.js?v=64"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     (theme === "champetre" ? ["champetre"] : ["style", "layouts"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=63">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=64">');
     });
   </script>
 </head>
 <body class="resa-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <div class="utility only-domaine">
     <span id="u-addr"></span>
     <a href="index.html#reservation">Retour au calendrier</a>
@@ -50,8 +49,8 @@
     </a>
   </header>
 
-  <main class="wrap resa">
-    <h2 data-eyebrow="Réservation">Finaliser votre demande</h2>
+  <main class="wrap resa" id="contenu">
+    <h1 class="h2" data-eyebrow="Réservation">Finaliser votre demande</h1>
     <ol class="stepper" aria-label="Étapes">
       <li class="done"><span>1</span>Dates et devis</li>
       <li class="now"><span>2</span>Votre séjour</li>
@@ -103,7 +102,7 @@
             <input name="kids" placeholder="Par exemple : 3 ans, 7 ans, 12 ans"></label>
           <label id="dogs-row" hidden>Chiens : race et taille <small>(un seul box au chenil : l'accueil se fait avec notre accord)</small>
             <input name="dogs" placeholder="Par exemple : labrador, 30 kg"></label>
-          <label>Besoins particuliers <small>(régime alimentaire, mobilité réduite, allergies)</small>
+          <label>Équipement ou accès à prévoir <small>(facultatif, par exemple lit bébé ou accès de plain-pied ; n'indiquez aucune information médicale)</small>
             <textarea name="needs" rows="2"></textarea></label>
         </fieldset>
 
@@ -138,9 +137,8 @@
           <label>Message <small>(facultatif)</small>
             <textarea name="message" rows="3" placeholder="Une question, une demande, une occasion à fêter..."></textarea></label>
           <label class="check"><input type="checkbox" name="rules" required>
-            <span>J'ai lu le <a href="index.html#reglement" target="_blank" rel="noopener">règlement intérieur</a> et les conditions d'annulation (gratuite jusqu'à 14 jours avant l'arrivée).</span></label>
-          <label class="check"><input type="checkbox" name="rgpd" required>
-            <span>J'accepte que ces informations soient utilisées pour traiter ma demande de réservation.</span></label>
+            <span>J'ai lu le <a href="index.html#reglement" target="_blank" rel="noopener">règlement intérieur</a> et les <a href="conditions-generales.html" target="_blank" rel="noopener">conditions générales de location</a>, dont les conditions d'annulation (gratuite jusqu'à 14 jours avant l'arrivée).</span></label>
+          <p class="fine">Vos informations servent uniquement à répondre à votre demande et, si vous réservez, à établir le contrat de location. Elles ne sont ni vendues ni utilisées pour de la publicité. Détails et droits : <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
           <label class="hp" aria-hidden="true">Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label>
         </fieldset>
 
@@ -174,9 +172,9 @@
     </section>
   </main>
 
-  <footer><p id="footer-text"></p><p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p></footer>
+  <footer><p id="footer-text"></p><p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p></footer>
 
-  <script src="js/pricing.js?v=63"></script>
-  <script src="js/reservation.js?v=63"></script>
+  <script src="js/pricing.js?v=64"></script>
+  <script src="js/reservation.js?v=64"></script>
 </body>
 </html>

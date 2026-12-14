@@ -1,0 +1,10 @@
+# Moteurs de recherche et agents IA bienvenus sur les pages publiques.
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /questionnaire.html
+Disallow: /reservation.html
+Disallow: /impression-7f3k9/
+Disallow: /affiche/
+
+Sitemap: https://gite-montifaut.fr/sitemap.xml

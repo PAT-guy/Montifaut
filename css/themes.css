@@ -9,9 +9,9 @@
 
 /* Sologne : papier crème, vert mousse, empattements fins */
 :root, :root[data-theme="sologne"] {
-  --bg: #f3eee3; --band: #e7dfc9; --ink: #26332a; --muted: #6a6550;
+  --bg: #f3eee3; --band: #e7dfc9; --ink: #26332a; --muted: #5c5845;
   --accent: #3e4a2e; --accent-dark: #2f3b2c; --line: #d3c7a6; --card: #fbf8ef;
-  --day: #efe8d4; --booked: #d9bca0; --booked-ink: #7a4a30; --sel: #3e4a2e; --range: #d5dbb8;
+  --day: #efe8d4; --booked: #d9bca0; --booked-ink: #6b3e26; --sel: #3e4a2e; --range: #d5dbb8;
   --btn-ink: #fff; --danger: #a0442f; --nav-bg: rgba(243,238,227,.96);
   --footer-bg: #26332a; --footer-ink: #e6dfcd;
   --notice-bg: #f6ecc4; --notice-ink: #5a4a10; --notice-line: #dcc880;

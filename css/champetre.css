@@ -63,7 +63,7 @@ dialog#lightbox::backdrop { background: rgba(0,0,0,.85); }
 .cal-nav button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.3rem; cursor: pointer; }
 .cal-nav button:disabled { opacity: .35; cursor: default; }
 .months { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.month h4 { text-align: center; margin: 0 0 .5rem; text-transform: capitalize; }
+.month h3, .month h4 { font-size: 1em; text-align: center; margin: 0 0 .5rem; text-transform: capitalize; }
 .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .wd { text-align: center; font-size: .75rem; color: var(--muted); padding: .2rem 0; }
 .day { aspect-ratio: 1; border: 0; color: var(--ink); background: var(--day); border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer; padding: 0; }
@@ -301,3 +301,12 @@ main .hint, main .status, main .notice, main .lbl, .summary p, .resa-form p, .re
   .brand span { white-space: normal; line-height: 1.15; font-size: 1rem; overflow-wrap: anywhere; }
   .menu-toggle { flex: 0 0 auto; margin-left: auto; padding: .3rem .55rem; }
 }
+
+.map-box { width: 100%; height: 340px; display: flex; align-items: center; justify-content: center; background: var(--band); border: 1px solid var(--line); }
+.map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-consent { text-align: center; padding: 1rem; max-width: 30rem; }
+h1.h2 { font-size: 2rem; margin: 0 0 1.4rem; }
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--ink); color: var(--bg); padding: .6rem 1rem; }
+.skip:focus { left: 8px; top: 8px; }
+.legal table { width: 100%; border-collapse: collapse; } .legal th, .legal td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+.legal-links a { margin: 0 .4rem; white-space: nowrap; }

@@ -81,16 +81,16 @@ window.GITE_CONFIG = {
   ],
 
   photos: [
-    { src: "images/terrasse.webp", alt: "La terrasse couverte et son brasero" },
-    { src: "images/sejour.webp", alt: "Le séjour et la grande table" },
-    { src: "images/salon.webp", alt: "Le salon" },
-    { src: "images/cuisine.webp", alt: "La cuisine" },
-    { src: "images/tennis.webp", alt: "Le terrain de tennis" },
-    { src: "images/chambre4lits-a.webp", alt: "La chambre à quatre lits simples" },
-    { src: "images/chambre1.webp", alt: "Une chambre avec un lit double" },
-    { src: "images/chambre2.webp", alt: "Une autre chambre avec un lit double" },
-    { src: "images/chambre3.webp", alt: "Une troisième chambre avec un lit double" },
-    { src: "images/chambre4lits-b.webp", alt: "La chambre à quatre lits, autre vue" }
+    { src: "images/terrasse.webp", alt: "Terrasse couverte sous charpente en bois, longue table pour vingt personnes et brasero, devant les murs en pierre des communs" },
+    { src: "images/sejour.webp", alt: "Séjour lumineux avec grande table en bois, suspensions en osier, poêle à bois et canapé au fond, baie vitrée sur le jardin" },
+    { src: "images/salon.webp", alt: "Salon avec deux canapés verts, fauteuil rouge, tapis oriental et grande armoire ancienne, la salle à manger en arrière-plan" },
+    { src: "images/cuisine.webp", alt: "Cuisine avec table de ferme en bois, vaisselle rangée dans une ancienne cheminée en brique et porte-fenêtre sur le jardin" },
+    { src: "images/tennis.webp", alt: "Terrain de tennis grillagé avec panier de basket, entouré d'arbres, au bout d'un chemin" },
+    { src: "images/chambre4lits-a.webp", alt: "Chambre à quatre lits simples avec couvertures vertes, parquet et fenêtre sur les arbres" },
+    { src: "images/chambre1.webp", alt: "Chambre avec un lit double, plaid vert foncé, fauteuil en bois et fenêtre ouverte sur le jardin" },
+    { src: "images/chambre2.webp", alt: "Chambre avec un lit double, plaid jaune moutarde, fauteuil jaune et fenêtre sur les arbres" },
+    { src: "images/chambre3.webp", alt: "Chambre avec un lit double blanc, coussins bruns, trois cadres au mur et fauteuil près de la fenêtre" },
+    { src: "images/chambre4lits-b.webp", alt: "Autre vue de la chambre à quatre lits simples, avec deux fenêtres et un miroir" }
   ],
 
   /*

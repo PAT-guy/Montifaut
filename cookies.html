@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique des cookies | Gîte des Communs de Montifaut</title>
+  <meta name="description" content="Le site du Gîte des Communs de Montifaut n'utilise aucun cookie ni traceur publicitaire. Détail du stockage local du navigateur.">
+  <link rel="canonical" href="https://gite-montifaut.fr/cookies.html">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2f3b2c">
+  <link rel="stylesheet" href="css/fonts.css?v=64">
+  <link rel="stylesheet" href="css/themes.css?v=64">
+  <script src="js/config.js?v=64"></script>
+  <script src="js/brand.js?v=64"></script>
+  <script>
+    var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
+    (theme === "champetre" ? ["champetre"] : ["style", "layouts"]).forEach(function (f) {
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=64">');
+    });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="topbar" id="top">
+    <a class="brand" href="index.html" id="brand">Gîte des Communs de Montifaut</a>
+    <nav id="nav" style="display:flex" aria-label="Navigation"><a href="index.html">Retour au site</a></nav>
+  </header>
+
+  <main class="wrap legal" id="contenu">
+    <h1 class="h2">Politique des cookies</h1>
+    <p class="updated">Dernière mise à jour : 14 décembre 2026.</p>
+
+    <h2>En bref</h2>
+    <p>Le site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur de mesure d'audience, de publicité ou de réseau social. C'est pourquoi aucun bandeau de consentement ne s'affiche : la loi n'en exige pas quand aucun traceur soumis à consentement n'est utilisé.</p>
+
+    <h2>Le stockage local de votre navigateur</h2>
+    <p>Le site utilise le stockage local (localStorage) de votre navigateur pour une seule fonction que vous utilisez vous-même. Ces informations restent sur votre appareil et ne nous sont jamais transmises.</p>
+    <table>
+      <thead><tr><th scope="col">Nom</th><th scope="col">Page</th><th scope="col">Rôle</th><th scope="col">Durée</th></tr></thead>
+      <tbody>
+        <tr><td>gite-resa-form</td><td>Finaliser ma réservation</td><td>Garde le brouillon de votre demande si vous revenez en arrière, pour ne pas tout ressaisir</td><td>Effacé dès l'envoi de la demande, ou par vous à tout moment</td></tr>
+      </tbody>
+    </table>
+    <p>Ce stockage sert uniquement au service que vous demandez (remplir le formulaire) : il est strictement nécessaire et dispensé de consentement, selon l'article 82 de la loi Informatique et Libertés et les lignes directrices de la CNIL.</p>
+    <p>Deux pages internes, réservées à l'exploitant et non référencées (gestion du calendrier, questionnaire de préparation), utilisent aussi le stockage local, pour garder une session ouverte ou des réponses en cours.</p>
+
+    <h2>Contenus de services extérieurs</h2>
+    <ul>
+      <li>Sur les pages publiques, les polices de caractères sont hébergées sur le site lui-même : aucune requête n'est faite à Google.</li>
+      <li>La carte OpenStreetMap ne se charge que si vous cliquez sur « Afficher la carte ». Le service reçoit alors votre adresse IP, comme pour toute page web.</li>
+    </ul>
+
+    <h2>Effacer ces données</h2>
+    <p>Vous pouvez effacer le stockage local à tout moment dans les réglages de votre navigateur (rubrique « Données de site », « Cookies et données de sites » ou « Effacer l'historique »).</p>
+  </main>
+
+  <footer>
+    <p id="footer-text">Gîte des Communs de Montifaut, exploité par IP Conseils.</p>
+    <p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p>
+  </footer>
+  <script>
+    (function () {
+      var C = window.GITE_CONFIG;
+      if (window.GiteBrand) window.GiteBrand.fill(document.getElementById("brand"));
+      document.getElementById("footer-text").textContent = "© " + new Date().getFullYear() + " " + C.name + (C.contact.company ? ", exploité par " + C.contact.company : "") + ".";
+    })();
+  </script>
+</body>
+</html>

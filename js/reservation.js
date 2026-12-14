@@ -76,7 +76,7 @@
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
     fields().forEach((n) => {
-      if (!(n.name in saved) || n.name === "rules" || n.name === "rgpd") return;
+      if (!(n.name in saved) || n.name === "rules") return;
       if (n.type === "radio") n.checked = n.value === saved[n.name];
       else n.value = saved[n.name];
     });
@@ -153,7 +153,7 @@
       row("Motif", v("reason")),
       row("Âge des enfants", minors ? v("kids") : ""),
       row("Chiens", chosen.chien > 0 ? `${chosen.chien} (${v("dogs") || "race et taille à préciser"}), à valider avec vous` : ""),
-      row("Besoins particuliers", v("needs")),
+      row("Équipement ou accès à prévoir", v("needs")),
       row("Fête ou événement", fete ? `${f.party.value}${v("visitors") ? ", " + v("visitors") + " personnes extérieures" : ""}` : ""),
       row("Paiement de l'acompte", v("pay")),
       "",
@@ -207,7 +207,6 @@
     if (f.phone.value.replace(/\D/g, "").length < 8) bad.push(f.phone);
     if (f.kind.value === "Entreprise" && !f.company.value.trim()) bad.push(f.company);
     if (!f.rules.checked) bad.push(f.rules);
-    if (!f.rgpd.checked) bad.push(f.rgpd);
     if (bad.length) {
       bad.forEach((n) => n.classList.add("bad"));
       bad[0].scrollIntoView({ behavior: "smooth", block: "center" });

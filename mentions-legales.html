@@ -3,71 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mentions légales et confidentialité | Gîte des Communs de Montifaut</title>
+  <title>Mentions légales | Gîte des Communs de Montifaut</title>
+  <meta name="description" content="Mentions légales du site du Gîte des Communs de Montifaut : éditeur, hébergeur et propriété intellectuelle.">
+  <link rel="canonical" href="https://gite-montifaut.fr/mentions-legales.html">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2f3b2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Josefin+Sans:wght@300;400;600&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@500;600&family=Lora:wght@400;600&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="css/themes.css?v=63">
-  <script src="js/config.js?v=63"></script>
-  <script src="js/brand.js?v=63"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=64">
+  <link rel="stylesheet" href="css/themes.css?v=64">
+  <script src="js/config.js?v=64"></script>
+  <script src="js/brand.js?v=64"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     (theme === "champetre" ? ["champetre"] : ["style", "layouts"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=63">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=64">');
     });
   </script>
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="topbar" id="top">
-    <a class="brand" href="index.html" id="brand"></a>
-    <nav id="nav" style="display:flex"><a href="index.html">Retour au site</a></nav>
+    <a class="brand" href="index.html" id="brand">Gîte des Communs de Montifaut</a>
+    <nav id="nav" style="display:flex" aria-label="Navigation"><a href="index.html">Retour au site</a></nav>
   </header>
 
-  <main class="wrap legal">
-    <h2 data-eyebrow="Informations légales">Mentions légales et confidentialité</h2>
+  <main class="wrap legal" id="contenu">
+    <h1 class="h2">Mentions légales</h1>
+    <p class="updated">Dernière mise à jour : 14 décembre 2026.</p>
 
-    <h3>Éditeur du site</h3>
-    <p>Le site « <span class="v-name"></span> » est édité par <strong>IP Conseils</strong>, société par actions simplifiée (SAS), SIRET 813 891 652 00022.</p>
-    <p>Directrice de la publication : Isabelle PATRY.</p>
-    <p>Contact : <a class="v-mail"></a> · <a class="v-tel"></a></p>
-    <p>Adresse du gîte : <span class="v-addr"></span></p>
+    <h2>Éditeur du site</h2>
+    <p>Le site gite-montifaut.fr est édité par <strong>IP Conseils</strong>, société par actions simplifiée (SAS), immatriculée sous le numéro SIRET 813 891 652 00022.</p>
+    <p>Directrice de la publication : Isabelle PATRY.</p>
+    <p>Contact : <a href="mailto:ipconseils@orange.fr">ipconseils@orange.fr</a> ou <a href="tel:+33648481113">06 48 48 11 13</a>.</p>
+    <p>Adresse du gîte : Les Communs de Montifaut, 1802 route de Mennetou, 41300 Selles-Saint-Denis.</p>
 
-    <h3>Hébergeur</h3>
-    <p>Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (service GitHub Pages).</p>
+    <h2>Hébergeur</h2>
+    <p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, <a href="https://github.com/contact">github.com/contact</a>.</p>
 
-    <h3>Données personnelles</h3>
-    <p>Les informations saisies dans le formulaire de réservation (nom, adresse mail, téléphone, adresse postale, composition du groupe, souhaits pour le séjour) servent uniquement à traiter votre demande de réservation, à vous répondre et à établir le contrat de location. Le responsable du traitement est IP Conseils.</p>
-    <p>Elles sont conservées le temps nécessaire au traitement de votre demande, puis pendant la durée imposée par les obligations légales et comptables si une réservation est conclue.</p>
-    <p id="legal-forms" hidden>Lorsque vous envoyez le formulaire, les informations transitent par le service d'envoi de formulaires Formspree (États-Unis), qui les transmet à IP Conseils par courrier électronique.</p>
-    <p>Tant que vous n'avez pas envoyé le formulaire, ce que vous saisissez reste dans votre navigateur (stockage local) et n'est transmis à personne.</p>
-    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour l'exercer, écrivez à <a class="v-mail"></a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, photographies et logos du site appartiennent à IP Conseils. Toute reproduction ou réutilisation sans accord écrit est interdite. Les polices de caractères sont diffusées sous licence SIL Open Font License.</p>
 
-    <h3>Cookies et services tiers</h3>
-    <p>Le site n'utilise ni cookie publicitaire ni outil de mesure d'audience. Il charge des polices de caractères depuis Google Fonts et affiche une carte OpenStreetMap : ces services reçoivent l'adresse IP du visiteur pour répondre à sa demande.</p>
-
-    <h3>Propriété intellectuelle</h3>
-    <p>Les textes et les photographies du site sont la propriété d'IP Conseils. Toute reproduction sans accord écrit est interdite.</p>
+    <h2>Autres informations</h2>
+    <ul>
+      <li><a href="confidentialite.html">Politique de confidentialité</a> : données collectées, durées de conservation et droits.</li>
+      <li><a href="cookies.html">Politique des cookies</a> : le site n'utilise aucun cookie.</li>
+      <li><a href="conditions-generales.html">Conditions générales</a> : utilisation du site, réservation, paiement, annulation et remboursement.</li>
+    </ul>
   </main>
 
-  <footer><p id="footer-text"></p><p><a href="index.html">Retour au site</a></p></footer>
-
+  <footer>
+    <p id="footer-text">Gîte des Communs de Montifaut, exploité par IP Conseils.</p>
+    <p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p>
+  </footer>
   <script>
     (function () {
-      var C = window.GITE_CONFIG, K = C.contact;
-      window.GiteBrand.fill(document.getElementById("brand"));
-      document.querySelectorAll(".v-name").forEach(function (n) { n.textContent = C.name; });
-      document.querySelectorAll(".v-addr").forEach(function (n) { n.textContent = C.location.address; });
-      document.querySelectorAll(".v-mail").forEach(function (n) { n.textContent = K.email; n.href = "mailto:" + K.email; });
-      document.querySelectorAll(".v-tel").forEach(function (n) { n.textContent = K.phone; n.href = "tel:" + K.phone.replace(/\s/g, ""); });
-      if (K.formEndpoint && /formspree/i.test(K.formEndpoint)) document.getElementById("legal-forms").hidden = false;
-      document.getElementById("footer-text").textContent = "© " + new Date().getFullYear() + " " + C.name + (K.company ? ", exploité par " + K.company : "") + ".";
+      var C = window.GITE_CONFIG;
+      if (window.GiteBrand) window.GiteBrand.fill(document.getElementById("brand"));
+      document.getElementById("footer-text").textContent = "© " + new Date().getFullYear() + " " + C.name + (C.contact.company ? ", exploité par " + C.contact.company : "") + ".";
     })();
   </script>
 </body>

@@ -11,23 +11,25 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2f3b2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Josefin+Sans:wght@300;400;600&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@500;600&family=Lora:wght@400;600&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="css/themes.css?v=63">
-  <script src="js/config.js?v=63"></script>
-  <script src="js/brand.js?v=63"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=64">
+  <link rel="stylesheet" href="css/themes.css?v=64">
+  <script src="js/config.js?v=64"></script>
+  <script src="js/brand.js?v=64"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     // Le Champêtre a sa propre feuille de style complète ; les autres thèmes partagent style.css et layouts.css
     (theme === "champetre" ? ["champetre", "motion"] : ["style", "layouts", "motion"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=63">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=64">');
     });
     </script>
+  <!-- infos-agents:debut (généré par scripts/generer-infos-agents.js) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gîte des Communs de Montifaut","url":"https://gite-montifaut.fr/","description":"Le gîte occupe les anciens communs du château de Montifaut, en pierre et en brique, rénovés. Le séjour est une grande pièce ouverte, avec un poêle à bois, de hautes baies vitrées sur les arbres et une table pour toute la famille.","telephone":"+33648481113","email":"ipconseils@orange.fr","image":["https://gite-montifaut.fr/images/terrasse.webp","https://gite-montifaut.fr/images/sejour.webp","https://gite-montifaut.fr/images/salon.webp","https://gite-montifaut.fr/images/cuisine.webp","https://gite-montifaut.fr/images/tennis.webp","https://gite-montifaut.fr/images/chambre4lits-a.webp","https://gite-montifaut.fr/images/chambre1.webp","https://gite-montifaut.fr/images/chambre2.webp","https://gite-montifaut.fr/images/chambre3.webp","https://gite-montifaut.fr/images/chambre4lits-b.webp"],"address":{"@type":"PostalAddress","streetAddress":"1802 route de Mennetou","postalCode":"41300","addressLocality":"Selles-Saint-Denis","addressRegion":"Centre-Val de Loire","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":47.365495,"longitude":1.905041},"numberOfRooms":4,"petsAllowed":true,"checkinTime":"17:00","checkoutTime":"11:00","priceRange":"À partir de 250 € la nuit","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wifi","value":true},{"@type":"LocationFeatureSpecification","name":"Télévision","value":true},{"@type":"LocationFeatureSpecification","name":"Poêle à bois (bois fourni)","value":true},{"@type":"LocationFeatureSpecification","name":"Climatisation réversible dans le séjour","value":true},{"@type":"LocationFeatureSpecification","name":"Chauffage central (cuisine et chambres)","value":true},{"@type":"LocationFeatureSpecification","name":"Arrivée autonome (boîte à clés)","value":true},{"@type":"LocationFeatureSpecification","name":"Grand parking","value":true},{"@type":"LocationFeatureSpecification","name":"Draps fournis","value":true},{"@type":"LocationFeatureSpecification","name":"Serviettes fournies","value":true},{"@type":"LocationFeatureSpecification","name":"Terrasse couverte de 20 places","value":true},{"@type":"LocationFeatureSpecification","name":"Brasero","value":true},{"@type":"LocationFeatureSpecification","name":"Plancha","value":true},{"@type":"LocationFeatureSpecification","name":"Four traiteur 5 feux","value":true},{"@type":"LocationFeatureSpecification","name":"Lave-vaisselle","value":true},{"@type":"LocationFeatureSpecification","name":"Deux réfrigérateurs-congélateurs","value":true},{"@type":"LocationFeatureSpecification","name":"Micro-ondes","value":true},{"@type":"LocationFeatureSpecification","name":"Air fryer","value":true},{"@type":"LocationFeatureSpecification","name":"Deux cafetières","value":true},{"@type":"LocationFeatureSpecification","name":"Grille-pain","value":true},{"@type":"LocationFeatureSpecification","name":"Bouilloire","value":true},{"@type":"LocationFeatureSpecification","name":"Appareil à raclette","value":true},{"@type":"LocationFeatureSpecification","name":"Sèche-cheveux","value":true},{"@type":"LocationFeatureSpecification","name":"Aspirateur","value":true},{"@type":"LocationFeatureSpecification","name":"Fer et table à repasser","value":true},{"@type":"LocationFeatureSpecification","name":"Terrain de tennis et panier de basket","value":true},{"@type":"LocationFeatureSpecification","name":"Table de ping-pong","value":true},{"@type":"LocationFeatureSpecification","name":"Pétanque et molki","value":true},{"@type":"LocationFeatureSpecification","name":"Jeux de société et table de poker","value":true},{"@type":"LocationFeatureSpecification","name":"Jeux d'enfants","value":true},{"@type":"LocationFeatureSpecification","name":"Livres et bandes dessinées","value":true},{"@type":"LocationFeatureSpecification","name":"Box pour chien (chenil), sur accord","value":true},{"@type":"LocationFeatureSpecification","name":"Lit bébé, chaise haute et baignoire bébé (sur demande)","value":true}]}</script>
+  <!-- infos-agents:fin -->
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <div class="utility only-domaine">
     <span id="u-addr"></span>
     <a href="#reservation">Réserver</a>
@@ -52,7 +54,7 @@
     </a>
   </header>
 
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" aria-label="Présentation du gîte">
     <div class="hero-text">
       <h1 id="hero-title"></h1>
       <p id="hero-tagline"></p>
@@ -61,7 +63,8 @@
     </div>
   </section>
 
-  <main>
+  <main id="contenu">
+    <!-- noscript:debut --><noscript><div class="wrap"><p><strong>Gîte des Communs de Montifaut</strong> : gîte pour 10 personnes à Selles-Saint-Denis, en Sologne. 4 chambres, environ 160 m², terrasse couverte, tennis.</p><p>Tarif : 250 € la nuit pour 4 personnes, 15 € par personne et par nuit en plus. Réservation : 06 48 48 11 13, <a href="mailto:ipconseils@orange.fr">ipconseils@orange.fr</a>.</p><p>Activez JavaScript pour voir les photos, le calendrier et le devis. Résumé texte complet : <a href="llms.txt">llms.txt</a>.</p></div></noscript><!-- noscript:fin -->
     <section class="features only-domaine wrap" id="features"><div class="feat-grid" id="features-grid"></div></section>
 
     <section id="gite" class="wrap">
@@ -164,7 +167,7 @@
           <p id="access"></p>
           <p><a class="btn ghost" id="route" target="_blank" rel="noopener">Calculer l'itinéraire</a></p>
         </div>
-        <iframe id="map" title="Carte de localisation" loading="lazy"></iframe>
+        <div id="map" class="map-box"></div>
       </div>
     </section>
 
@@ -181,10 +184,10 @@
 
   <footer>
     <p id="footer-text"></p>
-    <p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+    <p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p>
   </footer>
 
-  <div class="mobile-cta" id="mobile-cta">
+  <div class="mobile-cta" id="mobile-cta" role="region" aria-label="Accès rapide">
     <a class="btn" href="#reservation">Voir les disponibilités</a>
     <a class="btn ghost" id="m-tel">Appeler</a>
   </div>
@@ -199,7 +202,7 @@
     </div>
   </dialog>
 
-  <script src="js/pricing.js?v=63"></script>
-  <script src="js/app.js?v=63"></script>
+  <script src="js/pricing.js?v=64"></script>
+  <script src="js/app.js?v=64"></script>
 </body>
 </html>

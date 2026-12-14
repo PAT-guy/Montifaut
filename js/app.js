@@ -70,7 +70,11 @@
     $("#route").href = `https://www.openstreetmap.org/directions?to=${L.lat}%2C${L.lng}`;
     $("#route").textContent = "Calculer l'itinéraire";
     const dLat = 0.012, dLng = 0.02;
-    $("#map").src = `https://www.openstreetmap.org/export/embed.html?bbox=${L.lng - dLng}%2C${L.lat - dLat}%2C${L.lng + dLng}%2C${L.lat + dLat}&layer=mapnik&marker=${L.lat}%2C${L.lng}`;
+    const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${L.lng - dLng}%2C${L.lat - dLat}%2C${L.lng + dLng}%2C${L.lat + dLat}&layer=mapnik&marker=${L.lat}%2C${L.lng}`;
+    const loadMap = () => $("#map").replaceChildren(el("iframe", { src: mapSrc, title: "Carte de localisation du gîte (OpenStreetMap)", loading: "lazy" }));
+    $("#map").replaceChildren(el("div", { class: "map-consent" },
+      el("button", { type: "button", class: "btn ghost", onclick: loadMap }, "Afficher la carte"),
+      el("p", { class: "fine" }, "La carte est fournie par OpenStreetMap. Elle se charge seulement si vous cliquez : votre adresse IP est alors transmise à ce service.")));
 
     $("#contact-lead").textContent = `${K.owner} vous répond généralement sous ${K.responseTime}. Nous parlons ${K.languages}.`;
     const phone = $("#c-phone"); phone.href = "tel:" + K.phone.replace(/\s/g, "");
@@ -110,7 +114,7 @@
 
     let lastGroup = null;
     (C.faq || []).forEach((f) => {
-      if (f.group && f.group !== lastGroup) { $("#faq-list").append(el("h4", { class: "faq-group" }, f.group)); lastGroup = f.group; }
+      if (f.group && f.group !== lastGroup) { $("#faq-list").append(el("h3", { class: "faq-group" }, f.group)); lastGroup = f.group; }
       $("#faq-list").append(el("details", {}, el("summary", {}, f.q), el("p", {}, f.a)));
     });
 
@@ -208,7 +212,7 @@
         if (day < today) btn.disabled = true;
         grid.append(btn);
       }
-      wrap.append(el("div", { class: "month" }, el("h4", {}, first.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })), grid));
+      wrap.append(el("div", { class: "month" }, el("h3", {}, first.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })), grid));
     }
     $("#prev").disabled = state.offset <= 0;
     $("#next").disabled = state.offset >= MAX_OFFSET;

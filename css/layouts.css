@@ -216,3 +216,12 @@ html[data-theme="sologne"] h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
   .brand span { white-space: normal; line-height: 1.15; font-size: 1rem; overflow-wrap: anywhere; }
   .menu-toggle { flex: 0 0 auto; margin-left: auto; padding: .3rem .55rem; }
 }
+
+html[data-theme="sologne"] h1.h2, html[data-theme="tradition"] h1.h2, html[data-theme="domaine"] h1.h2 { font-family: "Cinzel", "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: .04em; }
+html[data-theme="sologne"] h1.h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+html[data-theme="sologne"] h1.h2::after, html[data-theme="tradition"] h1.h2::after { content: ""; display: block; width: 64px; height: 2px; margin-top: .9rem; background: #c9a66b; border-radius: 2px; }
+
+/* Pages légales : intertitres plus sobres que les titres de section */
+html[data-theme] .legal h2 { font-size: 1.35rem; margin: 2.4rem 0 .7rem; letter-spacing: .02em; }
+html[data-theme] .legal h2::after { display: none; }
+html[data-theme] .legal h3 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
