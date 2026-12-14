@@ -65,6 +65,7 @@ dialog#lightbox::backdrop { background: rgba(0,0,0,.85); }
 .cal-nav button { width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.3rem; cursor: pointer; }
 .cal-nav button:disabled { opacity: .35; cursor: default; }
 .months { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (min-width: 701px) and (max-width: 860px) { .months .month:nth-child(n+3) { display: none; } }
 .month h3, .month h4 { font-size: 1em; text-align: center; margin: 0 0 .5rem; text-transform: capitalize; }
 .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .wd { text-align: center; font-size: .75rem; color: var(--muted); padding: .2rem 0; }
@@ -131,7 +132,7 @@ footer p { margin: 0; }
   nav a { padding: .8rem 16px; }
   nav .cta { border-bottom: 0; }
   .months { grid-template-columns: 1fr; }
-  .months .month:nth-child(2) { display: none; }
+  .months .month:nth-child(n+2) { display: none; }
   .chips { columns: 1; }
   h2 { font-size: 1.6rem; }
 }
@@ -260,3 +261,8 @@ h1.h2 { font-size: 2rem; margin: 0 0 1.4rem; }
 #rooms .card { flex: 1 1 260px; }
 .faq-list [hidden] { display: none; }
 .faq-more { margin-top: 1.4rem; }
+.map-box { background: var(--band) url("../images/carte-apercu.svg") center / cover no-repeat; position: relative; }
+.map-consent { background: rgba(244,240,228,.94); border: 1px solid var(--line); border-radius: var(--radius); }
+.map-box iframe { background: #fff; }
+.map-box:not(:has(iframe)) { align-items: flex-end; padding: 0 1rem 1rem; }
+@media (min-width: 900px) { html[data-theme="sologne"] .hero-facts { gap: .2rem .7rem; font-size: .9rem; } html[data-theme="sologne"] .hero-facts li:not(:last-child)::after { margin-left: .7rem; } }

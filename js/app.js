@@ -220,7 +220,7 @@
     const wrap = $("#months");
     wrap.replaceChildren();
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + state.offset);
-    for (let m = 0; m < 2; m++) {
+    for (let m = 0; m < 4; m++) {
       const first = new Date(base.getFullYear(), base.getMonth() + m, 1);
       const grid = el("div", { class: "grid" });
       ["L", "M", "M", "J", "V", "S", "D"].forEach((w) => grid.append(el("div", { class: "wd" }, w)));

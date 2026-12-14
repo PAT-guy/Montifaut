@@ -225,3 +225,10 @@ html[data-theme="sologne"] h1.h2::after, html[data-theme="tradition"] h1.h2::aft
 html[data-theme] .legal h2 { font-size: 1.35rem; margin: 2.4rem 0 .7rem; letter-spacing: .02em; }
 html[data-theme] .legal h2::after { display: none; }
 html[data-theme] .legal h3 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
+
+@media (min-width: 900px) {
+  html[data-theme="sologne"] .hero { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 1rem; padding-bottom: 2.5rem; }
+  html[data-theme="sologne"] .hero-text { max-width: none; margin: 0; padding: 2rem 1rem 2rem max(16px, calc((100vw - 1100px) / 2 + 16px)); }
+  html[data-theme="sologne"] .hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); }
+  html[data-theme="sologne"] .hero::after { height: 480px; margin: 0 max(16px, calc((100vw - 1100px) / 2 + 16px)) 0 0; }
+}

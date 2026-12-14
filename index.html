@@ -22,17 +22,17 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2f3b2c">
-  <link rel="stylesheet" href="css/fonts.css?v=66">
-  <link rel="stylesheet" href="css/themes.css?v=66">
-  <script src="js/config.js?v=66"></script>
-  <script src="js/brand.js?v=66"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=67">
+  <link rel="stylesheet" href="css/themes.css?v=67">
+  <script src="js/config.js?v=67"></script>
+  <script src="js/brand.js?v=67"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     // Le Champêtre a sa propre feuille de style complète ; les autres thèmes partagent style.css et layouts.css
     (theme === "champetre" ? ["champetre", "motion"] : ["style", "layouts", "motion"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=66">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=67">');
     });
     </script>
   <!-- infos-agents:debut (généré par scripts/generer-infos-agents.js) -->
@@ -213,7 +213,7 @@
     </div>
   </dialog>
 
-  <script src="js/pricing.js?v=66"></script>
-  <script src="js/app.js?v=66"></script>
+  <script src="js/pricing.js?v=67"></script>
+  <script src="js/app.js?v=67"></script>
 </body>
 </html>
