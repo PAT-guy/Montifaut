@@ -128,8 +128,19 @@
 
     // Menu mobile
     const nav = $("#nav"), toggle = document.querySelector(".menu-toggle");
-    toggle.onclick = () => toggle.setAttribute("aria-expanded", nav.classList.toggle("open"));
-    nav.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); });
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    }
+    toggle.onclick = () => setMenu(!nav.classList.contains("open"));
+    nav.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open") && !lb.open) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
 
     let lastGroup = null;
     (C.faq || []).forEach((f) => {
@@ -237,7 +248,7 @@
         else if (isEnd) cls.push("end");
         else if (state.start && state.end && day > state.start && day < state.end) cls.push("range");
         else if (blocked.has(day)) cls.push("booked");
-        const btn = el("button", { type: "button", class: cls.join(" "), "aria-label": longDate(day) + (blocked.has(day) ? ", occupé" : cls.includes("special") ? ", tarif majoré " + periodFor(day).name : ""), title: cls.includes("special") ? periodFor(day).name + " : " + money(nightlyFor(day)) + " la nuit" : null, onclick: () => pick(day) }, String(d));
+        const btn = el("button", { type: "button", class: cls.join(" "), "aria-label": longDate(day) + (blocked.has(day) ? ", occupé" : cls.includes("special") ? ", tarif majoré " + periodFor(day).name : ""), title: cls.includes("special") ? periodFor(day).name + " : " + money(nightlyFor(day)) + " la nuit" : null, "data-day": day, onclick: () => pick(day) }, String(d));
         if (day < today) btn.disabled = true;
         grid.append(btn);
       }
@@ -266,9 +277,11 @@
       hint.textContent = "Des nuits sont déjà réservées sur cette période.";
       return;
     }
+    const keepFocus = document.activeElement?.dataset.day === day;
     update();
+    if (keepFocus) $('#months [data-day="' + day + '"]')?.focus({ preventScroll: true });
     if (state.start && state.end && !validity() && matchMedia("(max-width: 900px)").matches) {
-      $("#booking-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#booking-form").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     }
   }
 
