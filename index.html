@@ -27,6 +27,12 @@
   <script src="js/config.js?v=67"></script>
   <script src="js/brand.js?v=67"></script>
   <script>
+    const cover = document.createElement("link");
+    cover.rel = "preload";
+    cover.as = "image";
+    cover.fetchPriority = "high";
+    cover.href = window.GITE_CONFIG.heroImage;
+    document.head.append(cover);
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
@@ -48,7 +54,7 @@
   </div>
   <header class="topbar" id="top">
     <a class="brand" href="#top" id="brand"></a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <button class="menu-toggle" aria-controls="nav" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#gite">Le gîte</a>
       <a href="#photos">Photos</a>
@@ -120,11 +126,11 @@
 
         <form class="summary" id="booking-form" novalidate>
           <h3>Votre séjour</h3>
-          <div class="dates">
+          <div class="dates" aria-live="polite" aria-atomic="true">
             <div><span class="lbl">Arrivée</span><strong id="sum-in">à choisir</strong></div>
             <div><span class="lbl">Départ</span><strong id="sum-out">à choisir</strong></div>
           </div>
-          <p class="hint" id="hint"></p>
+          <p class="hint" id="hint" role="status"></p>
 
           <label>Voyageurs
             <select id="guests" name="guests"></select>
@@ -203,10 +209,10 @@
     <a class="btn ghost" id="m-tel">Appeler</a>
   </div>
 
-  <dialog id="lightbox">
+  <dialog id="lightbox" aria-label="Photos du gîte">
     <button type="button" class="lb-close" aria-label="Fermer">×</button>
     <img alt="">
-    <p class="lb-cap" id="lb-cap"></p>
+    <p class="lb-cap" id="lb-cap" role="status"></p>
     <div class="lb-nav">
       <button type="button" id="lb-prev" aria-label="Photo précédente">‹</button>
       <button type="button" id="lb-next" aria-label="Photo suivante">›</button>
@@ -214,6 +220,6 @@
   </dialog>
 
   <script src="js/pricing.js?v=67"></script>
-  <script src="js/app.js?v=67"></script>
+  <script src="js/app.js?v=68"></script>
 </body>
 </html>
