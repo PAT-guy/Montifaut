@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Gîte des Communs de Montifaut">
   <meta property="og:url" content="https://gite-montifaut.fr/">
   <meta property="og:title" content="Gîte 10 personnes en Sologne (Loir-et-Cher) | Communs de Montifaut">
-  <meta property="og:description" content="Gîte de groupe pour 10 personnes à Selles-Saint-Denis, en Sologne : 4 chambres, 160 m², terrasse couverte, tennis. Dès 250 € la nuit, réservation en ligne.">
+  <meta property="og:description" content="À Selles-Saint-Denis, en Sologne, le gîte des Communs de Montifaut accueille 10 personnes avec 4 chambres, une terrasse couverte et un court de tennis.">
   <meta property="og:image" content="https://gite-montifaut.fr/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,21 +25,23 @@
   <meta name="theme-color" content="#2f3b2c">
   <link rel="stylesheet" href="css/fonts.css?v=67">
   <link rel="stylesheet" href="css/themes.css?v=67">
-  <script src="js/config.js?v=67"></script>
+  <script src="js/config.js?v=69"></script>
   <script src="js/brand.js?v=67"></script>
   <script>
     const cover = document.createElement("link");
     cover.rel = "preload";
     cover.as = "image";
     cover.fetchPriority = "high";
-    cover.href = window.GITE_CONFIG.heroImage;
+    const config = window.GITE_CONFIG;
+    const compactCover = matchMedia("(max-width: 720px)").matches && config.heroImageMobile;
+    cover.href = compactCover || config.heroImage;
     document.head.append(cover);
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     // Le Champêtre a sa propre feuille de style complète ; les autres thèmes partagent style.css et layouts.css
     (theme === "champetre" ? ["champetre", "motion"] : ["style", "layouts", "motion"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=67">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=69">');
     });
     </script>
   <!-- infos-agents:debut (généré par scripts/generer-infos-agents.js) -->
@@ -74,10 +76,11 @@
 
   <section class="hero" id="hero" aria-label="Présentation du gîte">
     <div class="hero-text">
-      <h1 id="hero-title"></h1>
-      <p id="hero-tagline"></p>
+      <h1 id="hero-title">Gîte des Communs de Montifaut</h1>
+      <p id="hero-tagline">Dans les anciens communs du château, à Selles-Saint-Denis en Sologne.</p>
       <ul class="hero-facts" id="hero-facts"></ul>
       <a class="btn" href="#reservation">Voir les disponibilités</a>
+      <a class="hero-photos" href="#photos">Voir les photos</a>
     </div>
   </section>
 
@@ -108,7 +111,7 @@
     <section id="reservation" class="wrap">
       <h2 data-eyebrow="Séjourner">Disponibilités, tarifs et réservation</h2>
       <p class="lead">Trois étapes : choisissez vos dates sur le calendrier, indiquez votre groupe, puis continuez pour finaliser. Le devis se calcule tout seul.</p>
-      <div data-nosnippet><p class="notice" id="avail-notice" hidden></p></div>
+      <div data-nosnippet><p class="notice" id="avail-notice" role="status" hidden></p></div>
 
       <div class="booking">
         <div class="calendar-box" data-nosnippet>
@@ -118,7 +121,7 @@
           </div>
           <div class="months" id="months"></div>
           <ul class="legend">
-            <li><span class="dot free"></span>Libre</li>
+            <li><span class="dot free"></span><span id="availability-label">À confirmer</span></li>
             <li><span class="dot booked"></span>Réservé</li>
             <li><span class="dot sel"></span>Votre séjour</li>
             <li><span class="dot special"></span>Tarif majoré</li>
@@ -144,7 +147,11 @@
 
           <div class="price-lines" id="price-lines" aria-live="polite"></div>
 
-          <button class="btn block" type="submit" id="go">Continuer ma réservation</button>
+          <div class="btns" id="quote-actions" hidden>
+            <button type="button" class="btn ghost" id="share-quote">Partager le devis</button>
+          </div>
+          <p class="status" id="share-status" role="status"></p>
+          <button class="btn block" type="submit" id="go">Préparer ma demande</button>
           <p class="fine">Étape suivante : quelques questions pour organiser votre séjour. Rien n'est engagé : la réservation est confirmée après notre réponse et le versement de l'acompte.</p>
           <p class="status" id="form-status" role="status"></p>
         </form>
@@ -220,7 +227,7 @@
     </div>
   </dialog>
 
-  <script src="js/pricing.js?v=67"></script>
-  <script src="js/app.js?v=68"></script>
+  <script src="js/pricing.js?v=69"></script>
+  <script src="js/app.js?v=69"></script>
 </body>
 </html>

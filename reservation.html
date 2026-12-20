@@ -12,14 +12,14 @@
   <meta name="theme-color" content="#2f3b2c">
   <link rel="stylesheet" href="css/fonts.css?v=67">
   <link rel="stylesheet" href="css/themes.css?v=67">
-  <script src="js/config.js?v=67"></script>
+  <script src="js/config.js?v=69"></script>
   <script src="js/brand.js?v=67"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     (theme === "champetre" ? ["champetre"] : ["style", "layouts"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=67">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=69">');
     });
   </script>
 </head>
@@ -54,7 +54,7 @@
     <ol class="stepper" aria-label="Étapes">
       <li class="done"><span>1</span>Dates et devis</li>
       <li class="now"><span>2</span>Votre séjour</li>
-      <li><span>3</span>Confirmation</li>
+      <li><span>3</span>Envoi</li>
     </ol>
 
     <div id="problem" class="notice" hidden></div>
@@ -142,7 +142,9 @@
           <label class="hp" aria-hidden="true">Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label>
         </fieldset>
 
+        <p class="fine" id="mail-note" hidden>Votre application de messagerie s’ouvrira avec un courriel prérempli. Envoyez-le depuis cette application pour transmettre votre demande.</p>
         <button class="btn block" type="submit" id="send">Envoyer ma demande</button>
+        <button class="btn ghost" type="button" id="clear-draft">Effacer le brouillon</button>
         <p class="status" id="form-status" role="status"></p>
       </form>
 
@@ -164,6 +166,7 @@
       <div class="actions">
         <a class="btn" id="open-mail" hidden>Ouvrir mon mail</a>
         <button class="btn ghost" id="copy" type="button">Copier le récapitulatif</button>
+        <button class="btn ghost" id="edit-request" type="button" hidden>Modifier ma demande</button>
         <a class="btn ghost" href="index.html">Retour au site</a>
       </div>
       <p class="status ok" id="copy-msg"></p>
@@ -174,7 +177,7 @@
 
   <footer><p id="footer-text"></p><p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p></footer>
 
-  <script src="js/pricing.js?v=67"></script>
-  <script src="js/reservation.js?v=67"></script>
+  <script src="js/pricing.js?v=69"></script>
+  <script src="js/reservation.js?v=69"></script>
 </body>
 </html>

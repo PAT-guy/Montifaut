@@ -13,9 +13,10 @@
     return n;
   };
 
-  const { iso, parse, addDays, today, longDate, money, P, holidayMap, periodFor, nightlyFor, minNightsFor, nightsBetween, pct, quote, quoteRows } = window.GitePricing;
+  const { iso, parse, addDays, today, longDate, money, P, holidayMap, periodFor, nightlyFor, minNightsFor, nightsBetween, pct, quote, quoteRows, availabilityIsRecent } = window.GitePricing;
 
   /* ---------- Disponibilités ---------- */
+  let availabilityConfirmed = false;
   const blocked = new Set(); // nuits occupées (date de la nuit)
 
   async function loadAvailability() {
@@ -25,9 +26,10 @@
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       (data.blocked || []).forEach((b) => nightsBetween(b.start, b.end).forEach((n) => blocked.add(n)));
-      // La date n'est affichée que si la synchronisation est récente ; sinon un horodatage ancien jette le doute sur tout le calendrier.
-      if (data.updated && Date.now() - new Date(data.updated).getTime() <= 3 * 864e5) {
-        notice.textContent = "Calendrier mis à jour le " + new Date(data.updated).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) + ".";
+      availabilityConfirmed = availabilityIsRecent(data);
+      $("#availability-label").textContent = availabilityConfirmed ? "Disponible" : "À confirmer";
+      if (!availabilityConfirmed) {
+        notice.textContent = "Les disponibilités sont à confirmer. Vous pouvez calculer votre devis et nous demander de vérifier vos dates.";
         notice.hidden = false;
       }
     } catch (e) {
@@ -39,8 +41,15 @@
   (function ctaOnScroll() {
     const bar = $("#mobile-cta"), hero = $("#hero");
     if (!bar || !hero) return;
-    const upd = () => bar.classList.toggle("show", hero.getBoundingClientRect().bottom < 0);
+    const booking = $("#reservation");
+    const upd = () => {
+      const area = booking.getBoundingClientRect();
+      const show = hero.getBoundingClientRect().bottom < 0 && (area.bottom <= 0 || area.top >= innerHeight);
+      bar.classList.toggle("show", show);
+      bar.inert = !show;
+    };
     window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
     upd();
   })();
 
@@ -50,10 +59,15 @@
   function renderStatic() {
     window.GiteBrand.fill($("#brand"));
     const h1 = $("#hero-title");
+    h1.replaceChildren();
     if (C.titleLight && C.titleStrong) h1.append(C.titleLight + " ", el("span", { class: "hl" }, C.titleStrong));
     else h1.textContent = C.name;
     $("#hero-tagline").textContent = C.tagline;
-    $("#hero").style.setProperty("--hero", `url("${new URL(C.heroImage, location.href).href}")`);
+    $("#hero").style.setProperty("--hero-full", `url("${new URL(C.heroImage, location.href).href}")`);
+
+    if (C.heroImageMobile) {
+      $("#hero").style.setProperty("--hero-mobile", `url("${new URL(C.heroImageMobile, location.href).href}")`);
+    }
 
     const s = C.stay;
     [`${s.capacity} personnes`, `${s.bedrooms} chambres`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain`, `${s.surface} m²`]
@@ -117,7 +131,8 @@
     lb.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
     C.photos.forEach((p, i) => $("#gallery").append(
       el("button", { type: "button", "data-caption": p.alt, "aria-label": "Agrandir : " + p.alt, onclick: () => { show(i); lb.showModal(); } },
-        el("img", { src: p.src, alt: p.alt, loading: "lazy" }))));
+        el("img", { src: p.src, alt: p.alt, loading: "lazy", decoding: "async", srcset: p.srcset,
+          sizes: "(max-width: 420px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 32px), 540px" }))));
     const n = C.photos.length;   // 3 colonnes si possible, sinon 2 : jamais de photo seule sur la dernière ligne
     $("#gallery").style.setProperty("--cols", n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3);
     lb.querySelector(".lb-close").onclick = () => lb.close();
@@ -176,7 +191,8 @@
     const facts = [`${s.capacity} personnes`, `${s.bedrooms} chambres, ${s.beds} lits`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain, ${s.toilets} WC`, `${s.surface} m²`, `Arrivée ${s.checkIn}`, `Départ ${s.checkOut}`];
     $("#keyfacts").append(el("ul", {}, facts.map((t) => el("li", {}, t))),
       el("div", { class: "btns" }, el("a", { class: "btn", href: "#reservation" }, "Voir les disponibilités"), el("a", { class: "btn ghost", href: "#contact" }, "Nous contacter")));
-    [C.photos[0], C.photos[1]].filter(Boolean).forEach((ph) => $("#gite-banner").append(el("img", { src: ph.src, alt: ph.alt, loading: "lazy" })));
+    [C.photos[0], C.photos[1]].filter(Boolean).forEach((ph) => $("#gite-banner").append(el("img", { src: ph.src, alt: ph.alt, loading: "lazy", decoding: "async", srcset: ph.srcset,
+      sizes: "(max-width: 720px) calc(100vw - 32px), 540px" })));
     $("#m-tel").href = "tel:" + K.phone.replace(/\s/g, "");
 
     renderRates();
@@ -315,12 +331,30 @@
   function renderPrice(problem) {
     const box = $("#price-lines");
     box.replaceChildren();
+    $("#quote-actions").hidden = true;
+    $("#share-status").textContent = "";
     if (!state.start || !state.end || problem) return;
     const guests = +$("#guests").value;
     const q = quote(state.start, state.end, guests, +$("#minors").value || 0, chosenExtras());
     const row = (label, value, cls = "") => box.append(el("div", { class: "row " + cls }, el("span", {}, label), el("span", {}, value)));
     quoteRows(q).forEach(([l, v]) => row(l, v));
     row("Total estimé TTC", money(q.total), "total");
+    row("Moyenne par personne et par nuit", money(q.total / guests / q.nights.length), "sub");
+    $("#quote-actions").hidden = false;
+    $("#share-quote").onclick = async () => {
+      const url = new URL(location.pathname, location.origin);
+      url.hash = "reservation";
+      const text = `${C.name} — du ${longDate(state.start)} au ${longDate(state.end)} · ${guests} voyageur(s) · ${money(q.total)} TTC estimés. Disponibilité à confirmer.`;
+      try {
+        if (navigator.share) await navigator.share({ title: C.name, text, url: url.href });
+        else {
+          await navigator.clipboard.writeText(text + "\n" + url.href);
+          $("#share-status").textContent = "Devis copié.";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") $("#share-status").textContent = "Le partage est indisponible sur cet appareil.";
+      }
+    };
     if (q.deposit) {
       row(`Acompte à la réservation (${P().depositPercent} %)`, money(q.deposit), "sub");
       row(`Solde ${P().balanceDue || "avant l'arrivée"}`, money(q.total - q.deposit), "sub");

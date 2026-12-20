@@ -1,6 +1,6 @@
 (() => {
   const C = window.GITE_CONFIG;
-  const { parse, today, longDate, money, P, nightsBetween, minNightsFor, quote, quoteRows } = window.GitePricing;
+  const { parse, today, longDate, money, P, nightsBetween, minNightsFor, quote, quoteRows, availabilityIsRecent } = window.GitePricing;
   const $ = (s) => document.querySelector(s);
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -53,6 +53,7 @@
   const row = (l, v, cls = "") => box.append(el("div", { class: "row " + cls }, el("span", {}, l), el("span", {}, v)));
   quoteRows(qt).forEach(([l, v]) => row(l, v));
   row("Total estimé TTC", money(qt.total), "total");
+  row("Moyenne par personne et par nuit", money(qt.total / guests / nights.length), "sub");
   if (qt.deposit) {
     row(`Acompte à la réservation (${P().depositPercent} %)`, money(qt.deposit), "sub");
     row(`Solde ${P().balanceDue || "avant l'arrivée"}`, money(qt.total - qt.deposit), "sub");
@@ -74,7 +75,9 @@
   const KEY = "gite-resa-form";
   const fields = () => [...f.elements].filter((n) => n.name && n.name !== "website");
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    const draft = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (draft && !(Date.now() - draft.savedAt < 864e5)) localStorage.removeItem(KEY);
+    const saved = draft && Date.now() - draft.savedAt < 864e5 ? draft.fields : {};
     fields().forEach((n) => {
       if (!(n.name in saved) || n.name === "rules") return;
       if (n.type === "radio") n.checked = n.value === saved[n.name];
@@ -85,27 +88,46 @@
     try {
       const o = {};
       fields().forEach((n) => { if (n.type === "radio") { if (n.checked) o[n.name] = n.value; } else if (n.type !== "checkbox") o[n.name] = n.value; });
-      localStorage.setItem(KEY, JSON.stringify(o));
+      localStorage.setItem(KEY, JSON.stringify({ savedAt: Date.now(), fields: o }));
     } catch (e) {}
   };
   f.addEventListener("input", persist); f.addEventListener("change", persist);
   sync();
+  $("#clear-draft").onclick = () => {
+    f.reset();
+    sync();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    say("Le brouillon a été effacé.", true);
+    f.name.focus();
+  };
 
   /* ---------- Vérification des disponibilités ---------- */
   let conflict = false;
-  fetch("data/availability.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+  const showUnconfirmed = () => {
+    problem.textContent = "Disponibilités à confirmer. Envoyez votre demande pour que nous vérifiions vos dates.";
+    problem.hidden = false;
+  };
+  const send = $("#send");
+  send.disabled = true;
+  fetch("data/availability.json", { cache: "no-store", signal: AbortSignal.timeout(6000) }).then((r) => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then((d) => {
     const blocked = new Set();
     (d.blocked || []).forEach((b) => nightsBetween(b.start, b.end).forEach((n) => blocked.add(n)));
     if (nights.some((n) => blocked.has(n))) {
       conflict = true;
       problem.innerHTML = `Ces dates viennent d'être réservées. <a href="index.html#reservation">Choisissez d'autres dates</a>.`;
       problem.hidden = false;
-      $("#send").disabled = true;
-    }
-  }).catch(() => {});
+    } else if (!availabilityIsRecent(d)) showUnconfirmed();
+  }).catch(showUnconfirmed).finally(() => { send.disabled = conflict; });
 
   /* ---------- Envoi ---------- */
   const status = $("#form-status");
+  if (!K.formEndpoint) {
+    send.textContent = "Ouvrir ma messagerie";
+    $("#mail-note").hidden = false;
+  }
   const say = (t, ok) => { status.textContent = t; status.className = "status " + (ok ? "ok" : "err"); };
 
   // Texte du mail : en clair, aligné, sans espace insécable (certaines messageries les affichent mal)
@@ -179,20 +201,35 @@
   function showDone(sent, mailHref) {
     const text = summaryText();
     $("#resa-grid").hidden = true;
-    document.querySelector(".stepper").innerHTML = '<li class="done"><span>1</span>Dates et devis</li><li class="done"><span>2</span>Votre séjour</li><li class="now"><span>3</span>Confirmation</li>';
+    const steps = document.querySelector(".stepper");
+    const previousSteps = steps.innerHTML;
+    steps.innerHTML = '<li class="done"><span>1</span>Dates et devis</li><li class="done"><span>2</span>Votre séjour</li><li class="now"><span>3</span>Envoi</li>';
     $("#done").hidden = false;
     $("#done-title").textContent = sent ? "Votre demande est envoyée" : "Plus qu'une étape : envoyer le mail";
     $("#done-lead").textContent = sent
       ? `Merci ${f.name.value.split(" ")[0] || ""}. Nous revenons vers vous à l'adresse ${f.email.value}.`
-      : "Votre messagerie s'est ouverte avec votre demande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, utilisez les boutons ci-dessous.";
+      : "Envoyez le courriel prérempli depuis votre messagerie. Si elle ne s’est pas ouverte, utilisez le bouton ci-dessous ou copiez le récapitulatif.";
     const om = $("#open-mail");
-    if (!sent) { om.href = mailHref; om.hidden = false; }
+    const edit = $("#edit-request");
+    if (!sent) {
+      om.href = mailHref;
+      om.hidden = false;
+      edit.hidden = false;
+      edit.onclick = () => {
+        $("#done").hidden = true;
+        $("#resa-grid").hidden = false;
+        steps.innerHTML = previousSteps;
+        send.focus();
+      };
+    }
     $("#next-steps").replaceChildren(...nextSteps().map((t) => el("li", {}, t)));
     $("#copy").onclick = async () => {
       try { await navigator.clipboard.writeText(text); $("#copy-msg").textContent = "Récapitulatif copié."; }
       catch (e) { $("#copy-msg").textContent = "Copie impossible : sélectionnez le texte à la main."; }
     };
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    if (sent) {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -209,6 +246,7 @@
     if (!f.rules.checked) bad.push(f.rules);
     if (bad.length) {
       bad.forEach((n) => n.classList.add("bad"));
+      bad[0].focus({ preventScroll: true });
       bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
       return say("Complétez les champs en rouge pour envoyer votre demande.", false);
     }

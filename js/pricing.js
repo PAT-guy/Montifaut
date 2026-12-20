@@ -132,5 +132,10 @@
     return rows;
   }
 
-  window.GitePricing = { iso, parse, addDays, today, longDate, money, P, holidayMap, periodFor, nightlyFor, minNightsFor, nightsBetween, durationCoef, pct, quote, quoteRows };
+  function availabilityIsRecent(data) {
+    const age = Date.now() - Date.parse(data.updated);
+    return age >= 0 && age <= 3 * 864e5;
+  }
+
+  window.GitePricing = { iso, parse, addDays, today, longDate, money, P, holidayMap, periodFor, nightlyFor, minNightsFor, nightsBetween, durationCoef, pct, quote, quoteRows, availabilityIsRecent };
 })();

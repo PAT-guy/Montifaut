@@ -78,12 +78,12 @@ def main() -> int:
     for url in urls:
         try:
             ranges += parse_events(fetch(url))
-        except Exception as exc:  # une source en panne ne doit pas effacer les autres
+        except Exception as exc:
             failed += 1
-            print(f"Échec pour une source iCal ({type(exc).__name__}: {exc})", file=sys.stderr)
+            print(f"Échec pour une source iCal ({type(exc).__name__})", file=sys.stderr)
 
-    if urls and failed == len(urls) and OUT.exists():
-        print("Toutes les sources ont échoué : fichier existant conservé.", file=sys.stderr)
+    if failed:
+        print("Synchronisation incomplète : fichier existant conservé.", file=sys.stderr)
         return 1
 
     if MANUAL.exists():

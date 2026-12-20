@@ -12,7 +12,7 @@ window.GITE_CONFIG = {
   shortName: "Les Communs de Montifaut",   // affiché dans l'en-tête
   titleLight: "Gîte des Communs de",      // titre d'accueil du thème Domaine : partie légère
   titleStrong: "Montifaut",               // et partie en gras
-  tagline: "Gîte de groupe pour 10 personnes en Sologne, dans les anciens communs du château de Montifaut à Selles-Saint-Denis",
+  tagline: "Dans les anciens communs du château, à Selles-Saint-Denis en Sologne.",
   // Quatre atouts affichés sous la photo d'accueil (thème Domaine). Icônes : tree, house, compass, key
   highlights: [
     { icon: "tree", light: "Un cadre", strong: "préservé", text: "Les anciens communs d'un château, au calme, avec un jardin ouvert sur les bois." },
@@ -22,6 +22,7 @@ window.GITE_CONFIG = {
   ],
 
   heroImage: "images/terrasse.webp",
+  heroImageMobile: "images/terrasse-640.webp",
 
   contact: {
     phone: "06 48 48 11 13",
@@ -81,15 +82,15 @@ window.GITE_CONFIG = {
   ],
 
   photos: [
-    { src: "images/sejour.webp", alt: "Séjour lumineux avec grande table en bois, suspensions en osier, poêle à bois et canapé au fond, baie vitrée sur le jardin" },
-    { src: "images/salon.webp", alt: "Salon avec deux canapés verts, fauteuil rouge, tapis oriental et grande armoire ancienne, la salle à manger en arrière-plan" },
-    { src: "images/cuisine.webp", alt: "Cuisine avec table de ferme en bois, vaisselle rangée dans une ancienne cheminée en brique et porte-fenêtre sur le jardin" },
-    { src: "images/tennis.webp", alt: "Terrain de tennis grillagé avec panier de basket, entouré d'arbres, au bout d'un chemin" },
-    { src: "images/chambre4lits-a.webp", alt: "Chambre à quatre lits simples avec couvertures vertes, parquet et fenêtre sur les arbres" },
-    { src: "images/chambre1.webp", alt: "Chambre avec un lit double, plaid vert foncé, fauteuil en bois et fenêtre ouverte sur le jardin" },
-    { src: "images/chambre2.webp", alt: "Chambre avec un lit double, plaid jaune moutarde, fauteuil jaune et fenêtre sur les arbres" },
-    { src: "images/chambre3.webp", alt: "Chambre avec un lit double blanc, coussins bruns, trois cadres au mur et fauteuil près de la fenêtre" },
-    { src: "images/chambre4lits-b.webp", alt: "Autre vue de la chambre à quatre lits simples, avec deux fenêtres et un miroir" },
+    { src: "images/sejour.webp", srcset: "images/sejour-480.webp 480w, images/sejour-960.webp 960w", alt: "Séjour lumineux avec grande table en bois, suspensions en osier, poêle à bois et canapé au fond, baie vitrée sur le jardin" },
+    { src: "images/salon.webp", srcset: "images/salon-480.webp 480w, images/salon-960.webp 960w", alt: "Salon avec deux canapés verts, fauteuil rouge, tapis oriental et grande armoire ancienne, la salle à manger en arrière-plan" },
+    { src: "images/cuisine.webp", srcset: "images/cuisine-480.webp 480w, images/cuisine-960.webp 960w", alt: "Cuisine avec table de ferme en bois, vaisselle rangée dans une ancienne cheminée en brique et porte-fenêtre sur le jardin" },
+    { src: "images/tennis.webp", srcset: "images/tennis-480.webp 480w, images/tennis-960.webp 960w", alt: "Terrain de tennis grillagé avec panier de basket, entouré d'arbres, au bout d'un chemin" },
+    { src: "images/chambre4lits-a.webp", srcset: "images/chambre4lits-a-480.webp 480w, images/chambre4lits-a-960.webp 960w", alt: "Chambre à quatre lits simples avec couvertures vertes, parquet et fenêtre sur les arbres" },
+    { src: "images/chambre1.webp", srcset: "images/chambre1-480.webp 480w, images/chambre1-960.webp 960w", alt: "Chambre avec un lit double, plaid vert foncé, fauteuil en bois et fenêtre ouverte sur le jardin" },
+    { src: "images/chambre2.webp", srcset: "images/chambre2-480.webp 480w, images/chambre2-960.webp 960w", alt: "Chambre avec un lit double, plaid jaune moutarde, fauteuil jaune et fenêtre sur les arbres" },
+    { src: "images/chambre3.webp", srcset: "images/chambre3-480.webp 480w, images/chambre3-960.webp 960w", alt: "Chambre avec un lit double blanc, coussins bruns, trois cadres au mur et fauteuil près de la fenêtre" },
+    { src: "images/chambre4lits-b.webp", srcset: "images/chambre4lits-b-480.webp 480w, images/chambre4lits-b-960.webp 960w", alt: "Autre vue de la chambre à quatre lits simples, avec deux fenêtres et un miroir" },
   ],
 
   /*
