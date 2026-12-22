@@ -225,7 +225,8 @@ footer a { color: inherit; }
 .footer-brand em { display: block; margin-top: .25rem; font: italic 1.05rem "Cormorant Garamond", Georgia, serif; color: #e6dfcd; }
 
 /* Paragraphes justifiés, avec césure automatique pour éviter les grands blancs */
-main p, main dd, .faq-list details p { text-align: left; hyphens: manual; }
+/* Texte justifié. Les mots longs peuvent être coupés, pour éviter les grands espaces dans les colonnes étroites. */
+main p, main dd, .faq-list details p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 main .hint, main .status, main .notice, main .lbl, .summary p, .resa-form p, .resa-recap p, .legend { text-align: left; hyphens: manual; }
 
 .faq-list { max-width: 960px; }
@@ -264,7 +265,7 @@ h1.h2 { font-size: 2rem; margin: 0 0 1.4rem; }
 @media (min-width: 900px) { html[data-theme="sologne"] .hero-facts { gap: .2rem .7rem; font-size: .9rem; } html[data-theme="sologne"] .hero-facts li:not(:last-child)::after { margin-left: .7rem; } }
 .nw { white-space: nowrap; }
 h1, h2, h3, h4 { text-wrap: balance; }
-main p, main dd, main .card p, .hero p { text-wrap: pretty; }
+.hero p, .steps p { text-wrap: pretty; }
 .fold-btn { margin-top: 1.2rem; }
 .cards + .fold > .cards { margin-top: 1.6rem; }
 .rates-notes { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: .35rem; font: .95rem/1.5 var(--font-ui); color: var(--ink); }
@@ -304,3 +305,4 @@ html .steps-list h2::before, html .steps-list h2::after { display: none !importa
 .am-ico svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .fold > .chips { margin-top: 1.2rem; }
 @media (max-width: 400px) { .am-icons { gap: .9rem .8rem; font-size: .9rem; } .am-icons li { gap: .6rem; } }
+.steps p, #contact-lead, #address, .legal .updated { text-align: left; hyphens: manual; }
