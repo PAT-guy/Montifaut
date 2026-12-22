@@ -311,3 +311,12 @@ h1.h2 { font-size: 2rem; margin: 0 0 1.4rem; }
 .skip:focus { left: 8px; top: 8px; }
 .legal table { width: 100%; border-collapse: collapse; } .legal th, .legal td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
 .legal-links a { margin: 0 .4rem; white-space: nowrap; }
+.nw { white-space: nowrap; }
+h1, h2, h3, h4 { text-wrap: balance; }
+main p, main dd, main .card p, .hero p { text-wrap: pretty; }
+.fold-btn { margin-top: 1.2rem; }
+.cards + .fold > .cards { margin-top: 1.6rem; }
+.rates-notes { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: .35rem; font: .95rem/1.5 var(--font-ui); color: var(--ink); }
+.fold .faq-group:first-child { margin-top: 2.4rem; }
+.legend { flex-wrap: wrap; gap: .4rem 1rem; }
+.legend li { white-space: nowrap; }

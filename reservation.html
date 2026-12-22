@@ -10,16 +10,16 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#2f3b2c">
-  <link rel="stylesheet" href="css/fonts.css?v=67">
-  <link rel="stylesheet" href="css/themes.css?v=67">
-  <script src="js/config.js?v=67"></script>
-  <script src="js/brand.js?v=67"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=68">
+  <link rel="stylesheet" href="css/themes.css?v=68">
+  <script src="js/config.js?v=68"></script>
+  <script src="js/brand.js?v=68"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     (theme === "champetre" ? ["champetre"] : ["style", "layouts"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=67">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=68">');
     });
   </script>
 </head>
@@ -174,7 +174,7 @@
 
   <footer><p id="footer-text"></p><p class="legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="conditions-generales.html">Conditions générales</a></p></footer>
 
-  <script src="js/pricing.js?v=67"></script>
-  <script src="js/reservation.js?v=67"></script>
+  <script src="js/pricing.js?v=68"></script>
+  <script src="js/reservation.js?v=68"></script>
 </body>
 </html>

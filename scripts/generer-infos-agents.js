@@ -59,7 +59,7 @@ const ld = {
   description: clean(C.description[0]),
   telephone: "+33" + K.phone.replace(/\s/g, "").slice(1),
   email: K.email,
-  image: C.photos.map((p) => SITE + p.src),
+  image: [C.heroImage, ...C.photos.map((p) => p.src)].map((x) => SITE + x),
   address: { "@type": "PostalAddress", streetAddress: "1802 route de Mennetou", postalCode: "41300", addressLocality: "Selles-Saint-Denis", addressRegion: "Centre-Val de Loire", addressCountry: "FR" },
   geo: { "@type": "GeoCoordinates", latitude: L.lat, longitude: L.lng },
   numberOfRooms: S.bedrooms,
@@ -84,5 +84,31 @@ html = /<!-- infos-agents:debut[\s\S]*?infos-agents:fin -->/.test(html)
 const nsRe = /<!-- noscript:debut -->[\s\S]*?<!-- noscript:fin -->/;
 const ns = `<!-- noscript:debut -->${noscript}<!-- noscript:fin -->`;
 html = nsRe.test(html) ? html.replace(nsRe, ns) : html.replace('<main id="contenu">', '<main id="contenu">\n    ' + ns);
+
+// ---------- index.html : accueil écrit en dur (rien ne bouge au chargement, photo demandée tout de suite) ----------
+const fill = (name, content) => {
+  const re = new RegExp(`<!-- ${name}:debut -->[\\s\\S]*?<!-- ${name}:fin -->`);
+  if (!re.test(html)) throw new Error("Repère absent d'index.html : " + name);
+  html = html.replace(re, () => `<!-- ${name}:debut -->${content}<!-- ${name}:fin -->`);
+};
+const towns = (t) => t.replace(/(Selles-Saint-Denis|Romorantin-Lanthenay)/g, '<span class="nw">$1</span>');
+const heroBase = "/" + C.heroImage.replace(/\.webp$/, "");
+const variant = (suffix) => fs.existsSync(path.join(ROOT, heroBase + suffix)) ? heroBase + suffix : "/" + C.heroImage;
+const heroes = [["(max-width: 600px)", variant("-mobile.webp")], ["(min-width: 601px)", variant("-1200.webp")]];
+fill("accueil-css", [
+  "",
+  ...heroes.map(([m, u]) => `<link rel="preload" as="image" href="${u}" media="${m}" fetchpriority="high">`),
+  ...["cinzel-latin-600-normal", "lora-latin-400-normal"].map((f) => `<link rel="preload" as="font" type="font/woff2" href="fonts/${f}.woff2" crossorigin>`),
+  `<style id="hero-css" data-src="${C.heroImage}">${heroes.map(([m, u]) => `@media ${m}{.hero{--hero:url("${u}")}}`).join("")}</style>`,
+  ""
+].join("\n  "));
+fill("marque", `<a class="brand" href="#top" id="brand" aria-label="${esc(C.name)}"><img src="images/logo/embleme-vert.svg" alt="" class="mark mark-vert"><img src="images/logo/embleme-or.svg" alt="" class="mark mark-or"><span>${esc(C.shortName || C.name)}</span></a>`);
+const title = C.titleLight && C.titleStrong ? `${esc(C.titleLight)} <span class="hl">${esc(C.titleStrong)}</span>` : esc(C.name);
+const facts = [`${S.capacity} personnes`, `${S.bedrooms} chambres`, `${S.bathrooms} salle${S.bathrooms > 1 ? "s" : ""} de bain`, `${S.surface} m²`];
+fill("accueil", `
+      <h1 id="hero-title">${title}</h1>
+      <p id="hero-tagline">${towns(esc(C.tagline))}</p>
+      <ul class="hero-facts" id="hero-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+      `);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 console.log("llms.txt, sitemap.xml et index.html mis à jour.");

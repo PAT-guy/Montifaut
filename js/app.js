@@ -46,32 +46,70 @@
 
   const rangeFree = (a, b) => nightsBetween(a, b).every((n) => !blocked.has(n));
 
+  /* Photo en plusieurs tailles (images/nom-480.webp et nom-960.webp). Si une taille manque, l'original prend le relais. */
+  function photo(p, sizes) {
+    const base = p.src.replace(/\.webp$/, "");
+    const i = el("img", { alt: p.alt, loading: "lazy", width: 1600, height: 1200, sizes: "auto, " + sizes, srcset: `${base}-480.webp 480w, ${base}-960.webp 960w, ${p.src} 1600w`, src: p.src });
+    i.addEventListener("error", () => { if (i.srcset) { i.removeAttribute("srcset"); i.src = p.src; } }, { once: true });
+    return i;
+  }
+
+  /* Replie la fin d'une liste derrière un bouton. "until-found" : le texte replié reste trouvable
+     par la recherche du navigateur, qui le déplie alors tout seul. */
+  function fold(list, keep, labelOpen, labelClose) {
+    const rest = [...list.children].slice(keep);
+    if (!rest.length) return;
+    const box = list.cloneNode(false);
+    box.id = list.id + "-suite";
+    const wrap = el("div", { class: "fold", id: list.id + "-pli", hidden: "until-found" }, box);
+    box.append(...rest);
+    const btn = el("button", { type: "button", class: "btn ghost fold-btn", "aria-expanded": "false", "aria-controls": wrap.id }, labelOpen);
+    const set = (open) => {
+      if (open) wrap.removeAttribute("hidden"); else wrap.setAttribute("hidden", "until-found");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? labelClose : labelOpen;
+    };
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      set(open);
+      if (!open) btn.scrollIntoView({ block: "center" });
+    });
+    wrap.addEventListener("beforematch", () => set(true));
+    list.after(wrap, btn);
+  }
+
+  /* Garde les noms de communes entiers sur une même ligne. */
+  function keepTownNames(root) {
+    const re = /(Selles-Saint-Denis|Romorantin-Lanthenay)/;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (re.test(walker.currentNode.data) && !walker.currentNode.parentElement.closest("script, noscript, option, .nw")) nodes.push(walker.currentNode);
+    nodes.forEach((n) => n.replaceWith(...n.data.split(re).filter(Boolean).map((t) => re.test(t) ? el("span", { class: "nw" }, t) : t)));
+  }
+
   /* ---------- Contenu statique ---------- */
   function renderStatic() {
     window.GiteBrand.fill($("#brand"));
+    // Le titre, l'accroche et les chiffres sont déjà écrits dans index.html (scripts/generer-infos-agents.js)
+    // pour que la page ne bouge pas au chargement. On ne les réécrit que si la configuration a changé.
+    const same = (node, text) => node.textContent.replace(/\s+/g, " ").trim() === text.replace(/\s+/g, " ").trim();
     const h1 = $("#hero-title");
-    if (C.titleLight && C.titleStrong) h1.append(C.titleLight + " ", el("span", { class: "hl" }, C.titleStrong));
-    else h1.textContent = C.name;
-    $("#hero-tagline").textContent = C.tagline;
-    $("#hero").style.setProperty("--hero", `url("${new URL(C.heroImage, location.href).href}")`);
+    const title = C.titleLight && C.titleStrong ? C.titleLight + " " + C.titleStrong : C.name;
+    if (!same(h1, title)) {
+      if (C.titleLight && C.titleStrong) h1.replaceChildren(C.titleLight + " ", el("span", { class: "hl" }, C.titleStrong));
+      else h1.textContent = C.name;
+    }
+    if (!same($("#hero-tagline"), C.tagline)) $("#hero-tagline").textContent = C.tagline;
+    const heroCss = document.getElementById("hero-css");
+    if (!heroCss || heroCss.dataset.src !== C.heroImage) $("#hero").style.setProperty("--hero", `url("${new URL(C.heroImage, location.href).href}")`);
 
     const s = C.stay;
-    [`${s.capacity} personnes`, `${s.bedrooms} chambres`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain`, `${s.surface} m²`]
-      .forEach((t) => $("#hero-facts").append(el("li", {}, t)));
+    const heroFacts = [`${s.capacity} personnes`, `${s.bedrooms} chambres`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain`, `${s.surface} m²`];
+    if (!same($("#hero-facts"), heroFacts.join(""))) $("#hero-facts").replaceChildren(...heroFacts.map((t) => el("li", {}, t)));
 
     C.description.forEach((p) => $("#description").append(el("p", {}, p)));
-    const amList = $("#amenities");
-    C.amenities.forEach((a, i) => amList.append(el("li", i >= 10 ? { class: "more", hidden: "" } : {}, a)));
-    if (C.amenities.length > 10) {
-      const btn = el("button", { type: "button", class: "btn ghost am-toggle", "aria-expanded": "false" }, `Voir tous les équipements (${C.amenities.length})`);
-      btn.addEventListener("click", () => {
-        const open = btn.getAttribute("aria-expanded") !== "true";
-        amList.querySelectorAll(".more").forEach((li) => { li.hidden = !open; });
-        btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? "Réduire la liste" : `Voir tous les équipements (${C.amenities.length})`;
-      });
-      amList.after(btn);
-    }
+    C.amenities.forEach((a) => $("#amenities").append(el("li", {}, a)));
+    fold($("#amenities"), 10, `Voir tous les équipements (${C.amenities.length})`, "Réduire la liste");
     C.rooms.forEach((r) => $("#rooms").append(el("div", { class: "card" }, el("h4", {}, r.title), el("p", {}, r.text))));
 
     const info = (item) => el("div", { class: "card" },
@@ -80,8 +118,16 @@
     C.visits.forEach((v) => $("#visits").append(info(v)));
     (C.shops || []).forEach((v) => $("#shops").append(info(v)));
     (C.restaurants || []).forEach((v) => $("#restos").append(info(v)));
+    if (matchMedia("(max-width: 700px)").matches) {
+      [["#activities", "les activités"], ["#visits", "les visites"], ["#shops", "les commerces"], ["#restos", "les restaurants"]].forEach(([id, nom]) => {
+        const box = $(id), total = box.children.length;
+        if (total > 4) fold(box, 3, `Voir toutes ${nom} (${total})`.replace("toutes les commerces", "tous les commerces").replace("toutes les restaurants", "tous les restaurants"), "Réduire la liste");
+      });
+    }
 
     C.rules.forEach((r) => $("#rules").append(el("div", {}, el("dt", {}, r.title), el("dd", {}, r.text))));
+
+    if (matchMedia("(max-width: 700px)").matches) fold($("#rules"), 5, "Voir tout le règlement", "Réduire le règlement");
 
     const L = C.location, K = C.contact;
     $("#address").textContent = L.address;
@@ -117,7 +163,7 @@
     lb.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
     C.photos.forEach((p, i) => $("#gallery").append(
       el("button", { type: "button", "data-caption": p.alt, "aria-label": "Agrandir : " + p.alt, onclick: () => { show(i); lb.showModal(); } },
-        el("img", { src: p.src, alt: p.alt, loading: "lazy" }))));
+        photo(p, i < 2 ? "(max-width: 600px) 94vw, 560px" : "(max-width: 600px) 94vw, 280px"))));
     const n = C.photos.length;   // 3 colonnes si possible, sinon 2 : jamais de photo seule sur la dernière ligne
     $("#gallery").style.setProperty("--cols", n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3);
     lb.querySelector(".lb-close").onclick = () => lb.close();
@@ -136,16 +182,8 @@
       if (f.group && f.group !== lastGroup) { $("#faq-list").append(el("h3", { class: "faq-group" }, f.group)); lastGroup = f.group; }
       $("#faq-list").append(el("details", {}, el("summary", {}, f.q), el("p", {}, f.a)));
     });
-    (function foldFaq() {
-      const list = $("#faq-list"), heads = list.querySelectorAll(".faq-group");
-      if (heads.length < 2) return;
-      const rest = []; let n = heads[1];
-      while (n) { rest.push(n); n = n.nextElementSibling; }
-      rest.forEach((x) => { x.hidden = true; });
-      const btn = el("button", { type: "button", class: "btn ghost faq-more", "aria-expanded": "false" }, "Voir toutes les questions");
-      btn.addEventListener("click", () => { rest.forEach((x) => { x.hidden = false; }); btn.remove(); });
-      list.after(btn);
-    })();
+    const secondGroup = $("#faq-list").querySelectorAll(".faq-group")[1];
+    if (secondGroup) fold($("#faq-list"), [...$("#faq-list").children].indexOf(secondGroup), "Voir toutes les questions", "Réduire la liste");
 
     // Éléments propres au thème Domaine (masqués par les autres thèmes)
     $("#u-addr").textContent = L.address;
@@ -165,10 +203,11 @@
     const facts = [`${s.capacity} personnes`, `${s.bedrooms} chambres, ${s.beds} lits`, `${s.bathrooms} salle${s.bathrooms > 1 ? "s" : ""} de bain, ${s.toilets} WC`, `${s.surface} m²`, `Arrivée ${s.checkIn}`, `Départ ${s.checkOut}`];
     $("#keyfacts").append(el("ul", {}, facts.map((t) => el("li", {}, t))),
       el("div", { class: "btns" }, el("a", { class: "btn", href: "#reservation" }, "Voir les disponibilités"), el("a", { class: "btn ghost", href: "#contact" }, "Nous contacter")));
-    [C.photos[0], C.photos[1]].filter(Boolean).forEach((ph) => $("#gite-banner").append(el("img", { src: ph.src, alt: ph.alt, loading: "lazy" })));
+    [C.photos[0], C.photos[1]].filter(Boolean).forEach((ph) => $("#gite-banner").append(photo(ph, "(max-width: 700px) 94vw, 560px")));
     $("#m-tel").href = "tel:" + K.phone.replace(/\s/g, "");
 
     renderRates();
+    keepTownNames(document.querySelector("main"));
   }
 
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -182,10 +221,10 @@
   }
 
   function durationText() {
-    const list = (P().durationCoefficients || []).filter((c) => c.coef <= 1);
+    const list = (P().durationCoefficients || []).filter((c) => c.coef < 1);
     if (!list.length) return "";
-    const lab = (c) => c.to == null ? `${c.from} nuits et +` : c.from === c.to ? `${c.from} nuits` : `${c.from}-${c.to} nuits`;
-    return "Durée du séjour : " + list.map((c) => `${lab(c)} ${c.coef === 1 ? "tarif normal" : pct(c.coef)}`).join(", ") + ".";
+    const lab = (c) => c.to == null ? `à partir de ${c.from} nuits` : c.from === c.to ? `${c.from} nuits` : `de ${c.from} à ${c.to} nuits`;
+    return list.map((c) => `${pct(c.coef)} ${lab(c)}`).join(", ") + ".";
   }
 
   function renderRates() {
@@ -207,9 +246,15 @@
     rows.push(...groups.values());
     rows.sort((a, b) => (a.from < b.from ? -1 : 1)).forEach((x) => line(x.name, span(x.from, x.to, !/20\d\d/.test(x.name)), x.nightly));
     t.append(body);
-    $("#rates-notes").textContent =
-      `Prix par nuit pour ${P().baseGuests} personnes, puis ${money(P().extraGuestPerNight)} par personne et par nuit en plus (${C.stay.capacity} au maximum). ` +
-      `Prix TTC, draps, serviettes${P().cleaningFee ? "" : " et ménage"} compris. Taxe de séjour : ${money(P().touristTaxPerPersonNight)} par adulte et par nuit. Séjour minimum : ${P().minNights} nuits. ` + durationText();
+    const extra = money(P().extraGuestPerNight), tax = money(P().touristTaxPerPersonNight), reduc = durationText();
+    const notes = [
+      ["Base", `prix par nuit pour ${P().baseGuests} personnes, puis ${extra} par personne et par nuit en plus (${C.stay.capacity} au maximum).`],
+      ["Compris", `draps, serviettes${P().cleaningFee ? "" : " et ménage de fin de séjour"}. Prix TTC.`],
+      ["En plus", `taxe de séjour, ${tax} par adulte et par nuit.`],
+      ["Séjour minimum", `${P().minNights} nuits.`]
+    ];
+    if (reduc) notes.push(["Longs séjours", reduc]);
+    $("#rates-notes").replaceChildren(...notes.map(([k, v]) => el("li", {}, el("strong", {}, k + "\u00a0: "), v)));
   }
 
   /* ---------- Calendrier ---------- */
