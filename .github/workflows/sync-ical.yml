@@ -20,18 +20,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Récupérer les calendriers iCal
+        id: sync
         env:
           ICAL_URLS: ${{ secrets.ICAL_URLS }}
         run: python scripts/sync_ical.py
       - name: Publier si le calendrier a changé
         run: |
           # Le champ "updated" change à chaque exécution : on ne commit que si les périodes ont changé.
-          if git diff --quiet -I'"updated"' -- data/availability.json; then
+          if git diff --quiet -I'"updated"' -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
             echo "Aucun changement."
           else
             git config user.name "calendar-bot"
             git config user.email "calendar-bot@users.noreply.github.com"
-            git add data/availability.json
+            git add data/
             git commit -m "Mise à jour automatique du calendrier"
+            git pull --rebase --autostash
             git push
           fi
+      - name: Alerter si une source ne répond plus
+        if: steps.sync.outputs.alerte == 'oui'
+        run: |
+          echo "::error::Une source iCal est en panne depuis plus de 24 h ou n'a jamais pu être lue. Vérifiez le secret ICAL_URLS."
+          exit 1

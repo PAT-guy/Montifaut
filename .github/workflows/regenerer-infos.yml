@@ -1,0 +1,29 @@
+name: Mise à jour des textes générés
+
+# Après un changement de contenu, réécrit l'accueil, llms.txt, le plan du site et les données structurées.
+on:
+  push:
+    branches: ["claude/festive-babbage-wg78jb"]
+    paths: ["js/config.js", "scripts/generer-infos-agents.js"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/generer-infos-agents.js
+      - name: Publier si quelque chose a changé
+        run: |
+          if git diff --quiet -I'<lastmod>'; then
+            echo "Aucun changement."
+          else
+            git config user.name "contenu-bot"
+            git config user.email "contenu-bot@users.noreply.github.com"
+            git commit -am "Mise à jour automatique des textes générés"
+            git pull --rebase
+            git push
+          fi

@@ -5,6 +5,7 @@ dans data/availability.json, lu par le site.
 Les adresses iCal sont lues dans la variable d'environnement ICAL_URLS
 (une adresse par ligne ou séparées par des virgules). Ne les écrivez pas dans le dépôt.
 """
+import hashlib
 import json
 import os
 import re
@@ -16,6 +17,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "availability.json"
 MANUAL = ROOT / "data" / "manual-blocks.json"
+# Dernières dates lues pour chaque source : elles servent de secours si une source est en panne.
+# Les adresses n'y figurent pas, seulement une empreinte.
+CACHE = ROOT / "data" / "ical-sources.json"
+ALERT_AFTER = timedelta(hours=24)
 
 
 def fetch(url: str) -> str:
@@ -73,18 +78,33 @@ def merge(ranges: list[tuple[date, date]]) -> list[tuple[date, date]]:
 def main() -> int:
     urls = [u.strip() for u in re.split(r"[\n,]", os.environ.get("ICAL_URLS", "")) if u.strip()]
     ranges: list[tuple[date, date]] = []
-    failed = 0
+    old = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    cache: dict[str, dict] = {}
+    now = datetime.now(timezone.utc)
+    alert = False
 
-    for url in urls:
+    for n, url in enumerate(urls, 1):
+        key = hashlib.sha256(url.encode()).hexdigest()[:12]
+        prev = old.get(key, {})
         try:
-            ranges += parse_events(fetch(url))
-        except Exception as exc:  # une source en panne ne doit pas effacer les autres
-            failed += 1
-            print(f"Échec pour une source iCal ({type(exc).__name__}: {exc})", file=sys.stderr)
+            text = fetch(url)
+            if "BEGIN:VCALENDAR" not in text:
+                raise ValueError("la réponse n'est pas un calendrier")
+            found = parse_events(text)
+            entry = {"blocked": [[s.isoformat(), e.isoformat()] for s, e in merge(found) if e >= date.today()]}
+        except Exception as exc:  # une source en panne garde ses dernières dates connues
+            # Ni l'adresse ni le message complet : les journaux du dépôt sont publics.
+            print(f"Source iCal n° {n} en échec ({type(exc).__name__}) : dernières dates connues conservées.", file=sys.stderr)
+            since = prev.get("failing_since") or now.isoformat(timespec="seconds")
+            entry = {"blocked": prev.get("blocked", []), "failing_since": since}
+            # Jamais lue avec succès, ou en panne depuis plus de 24 h : on alerte.
+            if "blocked" not in prev or now - datetime.fromisoformat(since) > ALERT_AFTER:
+                alert = True
+        cache[key] = entry
+        ranges += [(date.fromisoformat(a), date.fromisoformat(b)) for a, b in entry["blocked"]]
 
-    if urls and failed == len(urls) and OUT.exists():
-        print("Toutes les sources ont échoué : fichier existant conservé.", file=sys.stderr)
-        return 1
+    if cache or CACHE.exists():
+        CACHE.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")
 
     if MANUAL.exists():
         for b in json.loads(MANUAL.read_text(encoding="utf-8")).get("blocked", []):
@@ -99,6 +119,9 @@ def main() -> int:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(merged)} période(s) bloquée(s) écrite(s).")
+    if alert and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("alerte=oui\n")
     return 0
 
 

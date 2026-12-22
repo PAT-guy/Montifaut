@@ -52,7 +52,7 @@ Pages : `mentions-legales.html`, `confidentialite.html`, `cookies.html`, `condit
 Aucun cookie, aucune mesure d'audience, polices hébergées sur le site (`fonts/`, `css/fonts.css`), carte OpenStreetMap chargée au clic : pas de bandeau de consentement nécessaire.
 Si vous ajoutez Formspree, une mesure d'audience ou une vidéo intégrée, mettez à jour `confidentialite.html` et `cookies.html` avant la mise en ligne.
 
-Après chaque modification de `js/config.js`, relancez `node scripts/generer-infos-agents.js` (met à jour `llms.txt`, `sitemap.xml` et les données structurées de `index.html`).
+Après chaque modification de `js/config.js`, une tâche GitHub relance seule `node scripts/generer-infos-agents.js` (met à jour `llms.txt`, `sitemap.xml` et les données structurées de `index.html`).
 
 Informations à compléter (obligatoires, absentes du site faute de données) :
 - mentions légales : capital social, adresse du siège, ville du RCS, numéro de TVA intracommunautaire s'il existe, téléphone de l'hébergeur ;
