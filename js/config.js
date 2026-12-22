@@ -31,8 +31,7 @@ window.GITE_CONFIG = {
     company: "IP Conseils",
     responseTime: "48 heures",
     languages: "français, anglais et allemand",
-    // Pour recevoir les demandes par mail sans serveur : créez un formulaire sur
-    // https://formspree.io et collez ici son adresse (https://formspree.io/f/xxxx).
+    // Adresse du script Google qui reçoit les demandes (outils/formulaire-google.gs, mode d'emploi dans README.md).
     // Laissé vide, le bouton ouvre le logiciel de messagerie du visiteur.
     formEndpoint: ""
   },

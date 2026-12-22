@@ -176,14 +176,16 @@
     "Pendant le séjour, nous restons joignables par téléphone."
   ];
 
-  function showDone(sent, mailHref) {
+  function showDone(sent, mailHref, failed) {
     const text = summaryText();
     $("#resa-grid").hidden = true;
     document.querySelector(".stepper").innerHTML = '<li class="done"><span>1</span>Dates et devis</li><li class="done"><span>2</span>Votre séjour</li><li class="now"><span>3</span>Confirmation</li>';
     $("#done").hidden = false;
     $("#done-title").textContent = sent ? "Votre demande est envoyée" : "Plus qu'une étape : envoyer le mail";
     $("#done-lead").textContent = sent
-      ? `Merci ${f.name.value.split(" ")[0] || ""}. Nous revenons vers vous à l'adresse ${f.email.value}.`
+      ? `Merci. Nous revenons vers vous à l'adresse ${f.email.value.trim()}. Un accusé de réception vient de vous être envoyé : pensez à regarder dans les courriers indésirables.`
+      : failed
+      ? `L'envoi automatique n'a pas abouti. Votre demande est prête : cliquez sur « Ouvrir mon mail » pour l'envoyer, ou appelez le ${K.phone}.`
       : "Votre messagerie s'est ouverte avec votre demande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, utilisez les boutons ci-dessous.";
     const om = $("#open-mail");
     if (!sent) { om.href = mailHref; om.hidden = false; }
@@ -214,24 +216,29 @@
     }
     const subject = mailSubject();
     const body = summaryText();
+    const href = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     if (!K.formEndpoint) {
-      const href = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showDone(false, href);
       location.href = href;
       return;
     }
-    const btn = $("#send");
-    btn.disabled = true;
+    const btn = $("#send"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Envoi en cours...";
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
     try {
       const res = await fetch(K.formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: f.name.value, email: f.email.value, phone: f.phone.value, _subject: subject, message: body })
+        // text/plain : requête simple, Google Apps Script n'accepte pas la vérification préalable du navigateur
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name: f.elements.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), start, end, _subject: subject, message: body, website: f.website.value }),
+        signal: stop.signal
       });
-      if (!res.ok) throw new Error(res.status);
+      const answer = await res.json();
+      if (!res.ok || !answer.ok) throw new Error(answer.erreur || res.status);
       showDone(true);
     } catch (err) {
-      say(`L'envoi a échoué. Écrivez-nous directement à ${K.email} ou appelez le ${K.phone}.`, false);
-    } finally { btn.disabled = false; }
+      // La demande n'est jamais perdue : on propose l'envoi par messagerie, déjà rédigé
+      showDone(false, href, true);
+    } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = label; }
   });
 })();

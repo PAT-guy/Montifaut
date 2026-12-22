@@ -32,7 +32,17 @@ Limite à connaître : une réservation faite sur ce site n'est pas bloquée aut
 
 ## Recevoir les demandes de réservation
 
-Sans réglage, le bouton ouvre la messagerie du visiteur avec un mail prérempli. Pour recevoir les demandes directement, créez un formulaire gratuit sur formspree.io et collez son adresse dans `contact.formEndpoint` de `js/config.js`.
+Sans réglage, le bouton ouvre la messagerie du visiteur avec un mail prérempli.
+
+### Formulaire : envoi direct par votre compte Google
+
+1. Ouvrez https://script.google.com, « Nouveau projet », effacez le contenu et collez `outils/formulaire-google.gs`. Enregistrez.
+2. En haut, choisissez la fonction `installer`, cliquez sur « Exécuter » et acceptez les autorisations. Un mail d'essai arrive et l'agenda « Gîte Montifaut » est créé.
+3. « Déployer », « Nouveau déploiement », type « Application Web ». Exécuter en tant que : vous. Accès : tout le monde.
+4. Collez l'adresse obtenue (`https://script.google.com/macros/s/.../exec`) dans `contact.formEndpoint` de `js/config.js`, et mettez à jour `confidentialite.html` (Google devient destinataire des demandes).
+5. Dans les paramètres de l'agenda « Gîte Montifaut », copiez l'adresse secrète iCal et ajoutez-la au secret GitHub `ICAL_URLS`.
+
+Après une modification du script : « Déployer », « Gérer les déploiements », modifier, « Nouvelle version » (l'adresse ne change pas).
 
 ## Tester en local
 
