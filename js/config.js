@@ -80,6 +80,18 @@ window.GITE_CONFIG = {
     "Box pour chien (chenil), sur accord", "Lit bébé, chaise haute et baignoire bébé (sur demande)"
   ],
 
+  /* Équipements mis en avant avec un pictogramme : "nom exact dans la liste ci-dessus": "pictogramme" (voir AMENITY_ICONS dans js/app.js). */
+  amenityIcons: {
+    "Terrasse couverte de 20 places": "terrasse",
+    "Terrain de tennis et panier de basket": "tennis",
+    "Brasero": "feu",
+    "Poêle à bois (bois fourni)": "poele",
+    "Wifi": "wifi",
+    "Climatisation réversible dans le séjour": "clim",
+    "Grand parking": "parking",
+    "Arrivée autonome (boîte à clés)": "cle"
+  },
+
   photos: [
     { src: "images/sejour.webp", alt: "Séjour lumineux avec grande table en bois, suspensions en osier, poêle à bois et canapé au fond, baie vitrée sur le jardin" },
     { src: "images/salon.webp", alt: "Salon avec deux canapés verts, fauteuil rouge, tapis oriental et grande armoire ancienne, la salle à manger en arrière-plan" },

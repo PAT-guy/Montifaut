@@ -56,11 +56,12 @@
 
   /* Replie la fin d'une liste derrière un bouton. "until-found" : le texte replié reste trouvable
      par la recherche du navigateur, qui le déplie alors tout seul. */
-  function fold(list, keep, labelOpen, labelClose) {
+  function fold(list, keep, labelOpen, labelClose, cls) {
     const rest = [...list.children].slice(keep);
     if (!rest.length) return;
     const box = list.cloneNode(false);
     box.id = list.id + "-suite";
+    if (cls) box.className = cls;
     const wrap = el("div", { class: "fold", id: list.id + "-pli", hidden: "until-found" }, box);
     box.append(...rest);
     const btn = el("button", { type: "button", class: "btn ghost fold-btn", "aria-expanded": "false", "aria-controls": wrap.id }, labelOpen);
@@ -108,8 +109,30 @@
     if (!same($("#hero-facts"), heroFacts.join(""))) $("#hero-facts").replaceChildren(...heroFacts.map((t) => el("li", {}, t)));
 
     C.description.forEach((p) => $("#description").append(el("p", {}, p)));
-    C.amenities.forEach((a) => $("#amenities").append(el("li", {}, a)));
-    fold($("#amenities"), 10, `Voir tous les équipements (${C.amenities.length})`, "Réduire la liste");
+    const AMENITY_ICONS = {
+      terrasse: '<path d="M3 11 12 5l9 6M5.500 10v10M18.500 10v10M8 14.500h8M9.500 14.500V20M14.500 14.500V20"/>',
+      tennis: '<circle cx="12" cy="12" r="8.500"/><path d="M5.800 6.200c3.400 3.200 3.400 8.400 0 11.600M18.200 6.200c-3.400 3.200-3.400 8.400 0 11.600"/>',
+      feu: '<path d="M12 3c.6 3 4 4.300 4 8a4 4 0 0 1-8 0c0-1.600.7-2.600 1.600-3.500.2 1.200.8 1.800 1.500 2C11.600 7.500 11.200 5 12 3zM4 17h16M6 17l1.500 4h9L18 17"/>',
+      poele: '<path d="M14 3v4M10 3v4M6 7h12v11H6zM8 18v3M16 18v3M9 10h6v5H9z"/><path d="M12 11.200c.9 1 .9 2 0 2.600-.9-.6-.9-1.600 0-2.600z"/>',
+      wifi: '<path d="M3 9.500a13 13 0 0 1 18 0M6 13a8.500 8.500 0 0 1 12 0M9 16.300a4.300 4.300 0 0 1 6 0"/><circle cx="12" cy="19.300" r=".8" fill="currentColor"/>',
+      clim: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.800 4.500 12 6.700l2.200-2.200M9.800 19.500l2.200-2.200 2.200 2.200"/>',
+      parking: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.500v-9h2.800a2.700 2.700 0 0 1 0 5.400H10"/>',
+      cle: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.500M21 12v2.500"/>'
+    };
+    // D'abord les équipements avec pictogramme, dans l'ordre de amenityIcons ; les autres sont repliés.
+    const iconOf = C.amenityIcons || {};
+    const same2 = (a, b) => a.replace(/\u00a0/g, " ") === b.replace(/\u00a0/g, " ");
+    const top = Object.keys(iconOf).map((k) => C.amenities.find((a) => same2(a, k))).filter(Boolean);
+    const others = C.amenities.filter((a) => !top.includes(a));
+    top.forEach((a) => {
+      const ico = el("span", { class: "am-ico" });
+      const key = iconOf[Object.keys(iconOf).find((k) => same2(a, k))];
+      ico.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${AMENITY_ICONS[key] || ""}</svg>`;
+      $("#amenities").append(el("li", {}, ico, el("span", {}, a)));
+    });
+    if (top.length) $("#amenities").className = "am-icons";
+    others.forEach((a) => $("#amenities").append(el("li", {}, a)));
+    fold($("#amenities"), top.length || 10, `Voir les ${C.amenities.length - (top.length || 10)} autres équipements`, "Réduire la liste", "chips");
     C.rooms.forEach((r) => $("#rooms").append(el("div", { class: "card" }, el("h4", {}, r.title), el("p", {}, r.text))));
 
     const info = (item) => el("div", { class: "card" },

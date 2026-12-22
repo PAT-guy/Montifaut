@@ -110,5 +110,25 @@ fill("accueil", `
       <p id="hero-tagline">${towns(esc(C.tagline))}</p>
       <ul class="hero-facts" id="hero-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>
       `);
+const steps = [
+  ["Choisissez vos dates", "Le calendrier montre les nuits libres et le prix s'affiche aussitôt pour votre groupe."],
+  ["Envoyez votre demande", "Quelques questions pour préparer votre séjour. Vous ne payez rien à cette étape."],
+  ["Recevez la confirmation", `${esc(K.owner)} vous répond généralement sous ${esc(K.responseTime)}. Un acompte de ${P.depositPercent}&nbsp;% confirme la réservation.`]
+];
+fill("etapes", `
+    <section class="steps" id="etapes" aria-labelledby="etapes-titre">
+      <div class="steps-in">
+        <div class="steps-price">
+          <p class="amount"><strong>${P.defaultNightly}&nbsp;€</strong> la nuit</p>
+          <p>pour ${P.baseGuests} personnes, dès 3 nuits, hors fêtes et ponts. ${P.extraGuestPerNight}&nbsp;€ par personne et par nuit en plus.</p>
+          <a class="btn" href="#reservation">Calculer mon prix</a>
+        </div>
+        <div class="steps-list">
+          <h2 id="etapes-titre">Réserver en 3 étapes</h2>
+          <ol>${steps.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+        </div>
+      </div>
+    </section>
+    `);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 console.log("llms.txt, sitemap.xml et index.html mis à jour.");

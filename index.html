@@ -29,17 +29,17 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/lora-latin-400-normal.woff2" crossorigin>
   <style id="hero-css" data-src="images/terrasse.webp">@media (max-width: 600px){.hero{--hero:url("/images/terrasse-mobile.webp")}}@media (min-width: 601px){.hero{--hero:url("/images/terrasse-1200.webp")}}</style>
   <!-- accueil-css:fin -->
-  <link rel="stylesheet" href="css/fonts.css?v=68">
-  <link rel="stylesheet" href="css/themes.css?v=68">
-  <script src="js/config.js?v=68"></script>
-  <script src="js/brand.js?v=68"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=69">
+  <link rel="stylesheet" href="css/themes.css?v=69">
+  <script src="js/config.js?v=69"></script>
+  <script src="js/brand.js?v=69"></script>
   <script>
     var theme = new URLSearchParams(location.search).get("theme") || window.GITE_CONFIG.theme || "sologne";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.font = new URLSearchParams(location.search).get("police") || window.GITE_CONFIG.font || "";
     // Le Champêtre a sa propre feuille de style complète ; les autres thèmes partagent style.css et layouts.css
     (theme === "champetre" ? ["champetre", "motion"] : ["style", "layouts", "motion"]).forEach(function (f) {
-      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=68">');
+      document.write('<link rel="stylesheet" href="css/' + f + '.css?v=69">');
     });
     </script>
   <!-- infos-agents:debut (généré par scripts/generer-infos-agents.js) -->
@@ -85,6 +85,21 @@
 
   <main id="contenu">
     <!-- noscript:debut --><noscript><div class="wrap"><p><strong>Gîte des Communs de Montifaut</strong> : gîte pour 10 personnes à Selles-Saint-Denis, en Sologne. 4 chambres, environ 160 m², terrasse couverte, tennis.</p><p>Tarif : 250 € la nuit pour 4 personnes, 15 € par personne et par nuit en plus. Réservation : 06 48 48 11 13, <a href="mailto:ipconseils@orange.fr">ipconseils@orange.fr</a>.</p><p>Activez JavaScript pour voir les photos, le calendrier et le devis. Résumé texte complet : <a href="llms.txt">llms.txt</a>.</p></div></noscript><!-- noscript:fin -->
+    <!-- etapes:debut -->
+    <section class="steps" id="etapes" aria-labelledby="etapes-titre">
+      <div class="steps-in">
+        <div class="steps-price">
+          <p class="amount"><strong>250&nbsp;€</strong> la nuit</p>
+          <p>pour 4 personnes, dès 3 nuits, hors fêtes et ponts. 15&nbsp;€ par personne et par nuit en plus.</p>
+          <a class="btn" href="#reservation">Calculer mon prix</a>
+        </div>
+        <div class="steps-list">
+          <h2 id="etapes-titre">Réserver en 3 étapes</h2>
+          <ol><li><h3>Choisissez vos dates</h3><p>Le calendrier montre les nuits libres et le prix s'affiche aussitôt pour votre groupe.</p></li><li><h3>Envoyez votre demande</h3><p>Quelques questions pour préparer votre séjour. Vous ne payez rien à cette étape.</p></li><li><h3>Recevez la confirmation</h3><p>Isabelle vous répond généralement sous 48 heures. Un acompte de 30&nbsp;% confirme la réservation.</p></li></ol>
+        </div>
+      </div>
+    </section>
+    <!-- etapes:fin -->
     <section class="features only-domaine wrap" id="features"><div class="feat-grid" id="features-grid"></div></section>
 
     <section id="gite" class="wrap">
@@ -109,7 +124,7 @@
 
     <section id="reservation" class="wrap">
       <h2 data-eyebrow="Séjourner">Disponibilités, tarifs et réservation</h2>
-      <p class="lead">Trois étapes : choisissez vos dates sur le calendrier, indiquez votre groupe, puis continuez pour finaliser. Le devis se calcule tout seul.</p>
+      <p class="lead">Choisissez vos dates sur le calendrier, puis indiquez votre groupe : le devis se calcule tout seul.</p>
       <p class="notice" id="avail-notice" hidden></p>
 
       <div class="booking">
@@ -222,7 +237,7 @@
     </div>
   </dialog>
 
-  <script src="js/pricing.js?v=68"></script>
-  <script src="js/app.js?v=68"></script>
+  <script src="js/pricing.js?v=69"></script>
+  <script src="js/app.js?v=69"></script>
 </body>
 </html>
